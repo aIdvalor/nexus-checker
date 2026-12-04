@@ -1,0 +1,5 @@
+Name,Email,Financial Status,Paid at,Fulfillment Status,Currency,Subtotal,Shipping,Taxes,Total,Discount Code,Discount Amount,Created at,Lineitem quantity,Lineitem name,Lineitem price,Billing Province,Billing Country,Shipping Province,Shipping Country,Cancelled at,Refunded Amount,Source,Shipping Province Name
+#1001,buyer1001@example.com,paid,2026-04-02 10:00:00 -0800,fulfilled,USD,100.00,0.00,10.00,110.00,,,2026-04-02 09:30:00 -0800,1,Sample item A,100.00,CA,US,CA,US,,,web,
+#1002,buyer1002@example.com,paid,2026-04-02 10:00:00 -0800,fulfilled,USD,100.00,0.00,10.00,110.00,,,2026-04-02 09:30:00 -0800,1,Sample item A,100.00,CA,US,CA,US,,,web,
+#1003,buyer1003@example.com,paid,2026-04-02 10:00:00 -0800,fulfilled,USD,100.00,0.00,10.00,110.00,,,2026-04-02 09:30:00 -0800,1,Sample item A,100.00,CA,US,CA,US,,,web,
+#1004,buyer1004@example.com,paid,2026-04-03 10:00:00 -0800,fulfilled,USD,1000.00,0.00,80.00,1080.00,,,2026-04-03 09:30:00 -0800,1,Sample item A,1000.00,WA,US,WA,US,,,web,

@@ -1,0 +1,90 @@
+{
+  "MI": [
+    {
+      "url": "https://www.michigan.gov/taxes/business-taxes/sales-use-tax/information/remote-seller-faq",
+      "status": 200,
+      "amount_found": true,
+      "method": "curl with browser user-agent on 2026-11-14 after HTTP 403 to the honest user-agent; page text: 'gross sales exceeding $100,000, or 200 or more transactions'"
+    }
+  ],
+  "CO": [
+    {
+      "url": "https://tax.colorado.gov/sites/default/files/documents/Sales_Tax_Guide_May_2026.pdf",
+      "status": 200,
+      "amount_found": true,
+      "method": "curl of official Colorado Sales Tax Guide (May 2026 PDF) on 2026-11-14; page text includes 'exceed $100,000' and 'less than $100,000'."
+    }
+  ],
+  "KY": [
+    {
+      "url": "https://apps.legislature.ky.gov/LAW/STATUTES/statute.aspx?id=58190",
+      "status": 200,
+      "amount_found": true,
+      "method": "curl of official KRS 139.340 (effective 2026-08-01) on 2026-11-14; text includes 'exceeds one hundred thousand dollars ($100,000)'."
+    }
+  ],
+  "LA": [
+    {
+      "url": "https://legis.la.gov/legis/ViewDocument.aspx?d=1428596",
+      "status": 200,
+      "amount_found": true,
+      "method": "curl of official 2025 Act 433 resume digest PDF on 2026-11-14; text includes 'exceeded $100,000'."
+    }
+  ],
+  "ME": [
+    {
+      "url": "https://www.maine.gov/revenue/faq/marketplace",
+      "status": 200,
+      "amount_found": true,
+      "method": "curl of official Maine Revenue Services Marketplace FAQ on 2026-11-14; text includes 'exceeds $100,000'."
+    }
+  ],
+  "MS": [
+    {
+      "url": "https://www.dor.ms.gov/business/business-tax-frequently-asked-questions",
+      "status": 200,
+      "amount_found": true,
+      "method": "curl of official Mississippi DOR business tax FAQ on 2026-11-14; text includes 'exceed $250,000 over any twelve month period'."
+    }
+  ],
+  "OH": [
+    {
+      "url": "https://codes.ohio.gov/ohio-revised-code/section-5741.01",
+      "status": 200,
+      "amount_found": true,
+      "method": "curl of official Ohio Revised Code 5741.01 on 2026-11-14; text includes 'gross receipts in excess of one hundred thousand dollars'."
+    }
+  ],
+  "OK": [
+    {
+      "url": "https://oklahoma.gov/content/dam/ok/en/tax/documents/resources/rules-and-policies/letter-rulings/2026/LR-26-018.pdf",
+      "status": 200,
+      "amount_found": true,
+      "method": "curl of official Oklahoma Tax Commission Letter Ruling 26-018 (dated 2026-11-09) on 2026-11-14; text includes 'at least One Hundred Thousand Dollars ($100,000.00)'."
+    }
+  ],
+  "PA": [
+    {
+      "url": "https://www.pa.gov/agencies/revenue/resources/tax-types-and-information/sales-use-and-hotel-occupancy-tax/online-retailers",
+      "status": 200,
+      "amount_found": true,
+      "method": "curl of official PA DOR online-retailers page on 2026-11-14; text includes 'greater than $100,000' and 'at least $100,000'."
+    }
+  ],
+  "TN": [
+    {
+      "url": "https://www.tn.gov/revenue/taxes/sales-and-use-tax/out-of-state-dealers-marketplace-facilitators.html",
+      "status": 200,
+      "amount_found": true,
+      "method": "curl --http1.1 --tlsv1.2 of official TN DOR out-of-state dealers page on 2026-11-14 after a default TLS failure; text includes '$100,000 or more in sales'."
+    }
+  ],
+  "WY": [
+    {
+      "url": "https://wyoleg.gov/2024/Enroll/HB0197.pdf",
+      "status": 200,
+      "amount_found": true,
+      "method": "curl of official enrolled HB 0197 (2024) PDF on 2026-11-14; text includes 'exceeds one hundred thousand dollars ($100,000.00)'."
+    }
+  ]
+}

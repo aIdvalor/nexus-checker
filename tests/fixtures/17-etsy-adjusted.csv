@@ -1,0 +1,2 @@
+Sale Date,Order ID,Buyer User ID,Full Name,Number of Items,Payment Method,Date Shipped,Ship City,Ship State,Ship Zipcode,Ship Country,Currency,Order Value,Discount Amount,Shipping,Sales Tax,Order Total,Status,Adjusted Order Total,Order Type
+08/01/26,3000000020,buyer_20,Sample Buyer,1,Etsy Payments,,Sampletown,CA,00000,United States,USD,200.00,0,0,16.50,216.50,Completed,108.25,online

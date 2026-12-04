@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How the sales-tax nexus checker works</title>
+<meta name="description" content="How thresholds are sourced and dated, what more-than versus at-least means, how lookback windows and marketplace rules are applied, and what this checker does not cover. Not tax or legal advice.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="web/style.css">
+</head>
+<body>
+<a class="skip" href="#method">Skip to method</a>
+<header class="wrap">
+  <div class="topbar">
+    <a class="brand" href="index.html">Sales-tax nexus checker</a>
+    <nav aria-label="Site">
+      <a href="index.html">Checker</a>
+      <a href="method.html" aria-current="page">How it works</a>
+    </nav>
+  </div>
+  <p class="eyebrow">Method</p>
+  <h1>How this checker decides if you’re over a state’s line.</h1>
+  <p class="lede">It is a dated, sourced reading of each state's published economic-nexus line, run entirely in your browser from a Shopify or Etsy order export. You can add more than one export — Shopify plus Etsy, for example — and sales are added up by state, with each file keeping its own channel rules. It does not call a model, and your files are never uploaded.</p>
+  <p class="notice notice-advice" role="note"><strong>Not tax or legal advice.</strong> This page describes the tool's method. It is not a substitute for the state's own guidance or a tax professional. Confirm before you register, or decide not to.</p>
+</header>
+
+<main id="method" class="wrap prose">
+  <h2>How thresholds are sourced and dated</h2>
+  <p>The product is a dated table of 51 rows — the 50 states and D.C. Forty-six have a state sales tax and a verified economic-nexus rule. Five do not have a state sales tax (Alaska, Delaware, Montana, New Hampshire, Oregon) and are listed for bookkeeping, not scored or alerted. Alaska's local remote-seller rule is noted in the row and is out of scope.</p>
+  <p>A row is marked <strong>verified</strong> only when three things held on its <strong>last checked</strong> date: the official state page was fetched and contains the dollar threshold; the rule matches a dated secondary compilation (Sales Tax Institute's chart, as of 1 Aug 2026); and no open question is recorded. A <strong>needs review</strong> row — there are none in the current table — failed one of those checks and would still be shown, labelled, with its open question.</p>
+  <p>The automated check confirms the dollar figure is on the official page. It does not prove every field on the row. A full manual read of each page is part of the quarterly review. An undated or stale table is worse than none, so every source in the checker is shown with its date. Most rows were last checked on 14 Nov 2026. Colorado, Pennsylvania and Tennessee were re-checked against their official pages on 16 Nov 2026.</p>
+
+  <h2>Rule types: “more than” and “at least”</h2>
+  <p>States do not all draw the line the same way. This table records a comparison operator for the dollar test and, where one exists, for the transaction test:</p>
+  <ul>
+    <li><strong>More than (gt).</strong> Exactly at the line is <em>not</em> met. California's $500,000 test is written this way, as are Colorado's, Louisiana's and Pennsylvania's $100,000 tests.</li>
+    <li><strong>At least / or more (gte).</strong> Exactly at the line is met. Texas ($500,000 or more) and Tennessee ($100,000 or more) are written this way.</li>
+  </ul>
+  <p>Most states use a dollar line only. Some use a dollar line <em>or</em> a transaction count (meeting either is enough). Connecticut and New York require <em>both</em>. New York counts more than 100 transactions; most other count tests are 200 or more.</p>
+
+  <h2>Lookback periods</h2>
+  <p>Each state measures over its own window, built from the as-of date you set (or, if you leave it blank, the latest order date in the file):</p>
+  <ul>
+    <li><strong>Current or prior calendar year</strong> — the test is met if either year is met. The checker reports the year that was met, or else the closer of the two.</li>
+    <li><strong>Prior calendar year only</strong> — Pennsylvania, Florida and a handful of others. Sales in the current year do not count yet.</li>
+    <li><strong>Trailing 12 months</strong> — the 12 months ending on the as-of date (Tennessee, Mississippi).</li>
+    <li><strong>Twelve full calendar months</strong> before the as-of month (Texas): as of 16 Nov 2026, that is 1 Nov 2025 through 31 Oct 2026.</li>
+    <li><strong>The four completed quarters</strong> before the as-of quarter. New York's sales-tax quarters start in March, so an order in the current incomplete quarter is not counted yet.</li>
+    <li><strong>The 12 months ending 30 September</strong> — Connecticut only. The test year rolls on that date.</li>
+  </ul>
+
+  <h2>Marketplace exclusion</h2>
+  <p>States differ on whether sales already taxed by a marketplace facilitator (Amazon, Etsy, eBay, and the like) count toward the <em>seller's</em> own line. The checker applies each state's published rule by default, so marketplace-facilitated orders are dropped in states whose threshold excludes them, including Colorado, Louisiana, Pennsylvania and Tennessee. A conservative toggle counts every order everywhere, so you can see the higher exposure.</p>
+  <p>Etsy orders are always treated as marketplace sales. A Shopify orders export with no source or sales-channel column is treated as the merchant's own store, so its orders count as direct sales. When that column is present, Shopify orders are treated as marketplace sales when the sales channel is Amazon, eBay, Walmart, Etsy or TikTok. If the column is present but blank, and that would change a state's result, the checker shows the count-everywhere figure with a note that it may include marketplace sales, rather than a 0% verdict.</p>
+
+  <h2>Bands</h2>
+  <p>For each state the checker computes sales ÷ the dollar line and, where it applies, orders ÷ the transaction line. An <em>or</em> rule uses the higher of those two ratios; an <em>and</em> rule uses the lower, because both must be met. Then:</p>
+  <ul>
+    <li><strong>Over</strong> — the state's test is met.</li>
+    <li><strong>Near</strong> — the binding ratio is 70% or more, and the test is not met.</li>
+    <li><strong>Under</strong> — below 70%.</li>
+  </ul>
+  <p>Exactly 70% of a “more than” line is near, not over. A fully refunded order still counts as one transaction, which is the conservative reading when a state counts transactions whether or not money was returned.</p>
+  <p>Refunds are netted from the dollar test; the state comes from the shipping address only; “at this pace” is an estimate from the last 3 months' run-rate, shown only with 3+ months of data and a crossing within 12 months; earlier calendar years that crossed a line are flagged so you can ask an accountant.</p>
+
+  <h2>What is not covered</h2>
+  <p>Economic nexus only. Physical presence (inventory, including marketplace warehouses, staff, events) can create an obligation at any sales volume and is not visible in an order file. The tool counts all sales in the file; several states count only retail or only taxable sales, so the figure can overstate exposure. Local and home-rule rules (Colorado home-rule cities, Alaska boroughs, Louisiana parishes) are out of scope. The result is not a registration date, a lookback, or an amount owed. “Over” means look into it, not “you owe.”</p>
+
+  <h2>State guides</h2>
+  <p>Short, dated FAQ pages for a sample of states, generated from the same table:</p>
+  <ul class="state-list">
+    <li><a href="pages/california.html">California</a></li>
+    <li><a href="pages/colorado.html">Colorado</a></li>
+    <li><a href="pages/florida.html">Florida</a></li>
+    <li><a href="pages/georgia.html">Georgia</a></li>
+    <li><a href="pages/illinois.html">Illinois</a></li>
+    <li><a href="pages/louisiana.html">Louisiana</a></li>
+    <li><a href="pages/new-york.html">New York</a></li>
+    <li><a href="pages/pennsylvania.html">Pennsylvania</a></li>
+    <li><a href="pages/tennessee.html">Tennessee</a></li>
+    <li><a href="pages/texas.html">Texas</a></li>
+  </ul>
+  <p><a class="btn btn-primary" href="index.html">Open the checker</a></p>
+</main>
+
+<footer class="wrap foot">
+  <div class="foot-row">
+    <p>Not tax or legal advice. Threshold data last checked 2026-11-14 to 2026-11-16. No order data leaves your browser.</p>
+    <nav aria-label="Footer"><a href="index.html">Checker</a></nav>
+  </div>
+</footer>
+</body>
+</html>

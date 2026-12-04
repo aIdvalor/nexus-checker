@@ -1,0 +1,3 @@
+Name,Email,Financial Status,Paid at,Fulfillment Status,Currency,Subtotal,Shipping,Taxes,Total,Discount Code,Discount Amount,Created at,Lineitem quantity,Lineitem name,Lineitem price,Billing Province,Billing Country,Shipping Province,Shipping Country,Cancelled at,Refunded Amount,Source,Shipping Province Name
+#2426,buyer2426@example.com,partially_refunded,2026-03-01 10:00:00 -0800,fulfilled,USD,100.00,0.00,10.00,110.00,,,2026-03-01 09:30:00 -0800,1,Sample item A,100.00,CA,US,,,,($55.00),web,
+#2427,buyer2427@example.com,partially_refunded,2026-03-01 10:00:00 -0800,fulfilled,USD,100.00,0.00,10.00,110.00,,,2026-03-01 09:30:00 -0800,1,Sample item A,100.00,NV,US,CA,US,,($55.00),web,

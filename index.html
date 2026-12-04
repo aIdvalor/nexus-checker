@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sales-tax nexus checker — where are you close to the line?</title>
+<meta name="description" content="Free, no-signup check of your Shopify or Etsy order export against each US state's published economic-nexus threshold. Runs entirely in your browser. Not tax or legal advice.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="web/style.css">
+</head>
+<body>
+<a class="skip" href="#headline">Skip to result</a>
+<header class="wrap">
+  <div class="topbar">
+    <a class="brand" href="index.html">Sales-tax nexus checker</a>
+    <nav aria-label="Site">
+      <a href="index.html" aria-current="page">Checker</a>
+      <a href="method.html">How it works</a>
+    </nav>
+  </div>
+  <p class="eyebrow" id="eyebrow">Demo shop · made-up Shopify orders · free, in your browser</p>
+  <h1 id="headline" class="headline" tabindex="-1">Over the line in 2 states: Washington and Ohio.</h1>
+  <p class="kicker" id="kicker"><span class="demo-flag" id="demo-flag">Demo data</span> <span class="file-kicker" id="file-kicker" hidden></span> <span class="trust-inline">Not tax or legal advice</span></p>
+  <p id="shared-note" class="shared-note" hidden>A shared summary. This link holds state codes, percentages and status only — no dollar amounts, invoice rows, names or emails.</p>
+  <p id="subhead" class="subhead">Close: Georgia (90% in 2025). Next: Texas in about 5 months (estimate).</p>
+  <p id="result-past" class="result-past">Ohio also crossed in 2025. California crossed in 2024. Ask your accountant about back tax.</p>
+  <p class="cta-own cta-glow" id="own-cta">
+    <button type="button" class="btn btn-primary" id="own-choose">Choose your Shopify or Etsy export</button>
+    <span class="cta-note">Stays on this device</span>
+  </p>
+  <ol class="trail" id="trail" hidden aria-live="polite" aria-label="Check progress">
+    <li data-step="read"><span class="trail-mark" aria-hidden="true"></span><span class="trail-label">Reading the file</span></li>
+    <li data-step="check"><span class="trail-mark" aria-hidden="true"></span><span class="trail-label">Checking state thresholds</span></li>
+    <li data-step="build"><span class="trail-mark" aria-hidden="true"></span><span class="trail-label">Building the summary</span></li>
+  </ol>
+  <p id="status" class="status" role="status" aria-live="polite"></p>
+  <div class="file-row" id="file-row" hidden>
+    <ul id="file-list" class="file-list" aria-label="Loaded files"></ul>
+    <button type="button" class="btn" id="add-file">Add a file</button>
+    <button type="button" class="btn btn-quiet" id="start-over">Start over</button>
+  </div>
+  <details class="import-check" id="import-check">
+    <summary id="import-sum">11,539 orders read · 380 refunded orders netted</summary>
+    <ul id="import-list" class="import-list"></ul>
+  </details>
+</header>
+
+<main class="wrap">
+  <section id="results" class="results" aria-labelledby="headline">
+    <div class="results-primary">
+    <div class="quiet-line" id="quiet-line">
+      <a href="#summary" class="share-jump" id="share-jump">Share or print</a>
+      <details class="notice-line">
+        <summary>Sources and limits</summary>
+        <p id="source-line" class="source-line">As of Nov 13, 2026, applying each state's published rule on whether marketplace sales count toward the seller's own threshold. Thresholds are taken from each state's published page, checked 2026-11-14 to 2026-11-16.</p>
+        <p class="notice notice-advice" role="note">This shows exposure against published economic-nexus thresholds only. It does not cover physical presence (inventory, staff, events), local or home-rule rules, or what you owe. Confirm with the state or a tax professional before you register or decide not to.</p>
+        <p class="notice notice-privacy" role="note">The file is read by your browser and never uploaded. There is no server, no account and no tracking on this page. The public demo never calls a model or any outside service.</p>
+      </details>
+    </div>
+
+    <figure class="chart">
+      <div class="chart-head">
+        <p id="count-line" class="count-line">45 states and DC checked.</p>
+        <figcaption id="chart-cap">The black mark is each state's line. Ohio counts orders, not dollars.</figcaption>
+        <p class="legend"><span class="lg-over"><i></i><button type="button" class="term" data-tip="tip-over" aria-describedby="tip-over">Over</button></span><span class="lg-near"><i></i><button type="button" class="term" data-tip="tip-near" aria-describedby="tip-near">Near or under</button></span><span class="lg-line"><i></i><button type="button" class="term" data-tip="tip-line" aria-describedby="tip-line">The line</button></span></p>
+      </div>
+      <ol id="bars" class="bars" aria-describedby="chart-cap"></ol>
+      <button type="button" id="more" class="btn btn-link" aria-expanded="false">Show all states</button>
+    </figure>
+
+    <section class="rp" id="replay" role="region" aria-labelledby="rp-t" data-dk-state="idle" tabindex="0">
+      <div class="rp-head">
+        <h2 id="rp-t">Watch the demo shop's year add up</h2>
+        <span class="hint">About 10 seconds · 1 January to 13 November 2026</span>
+      </div>
+      <div class="rp-ctl">
+        <button class="btn btn-primary" type="button" id="rp-play" aria-pressed="false" aria-controls="rp-stage"><span data-dk-label>Play</span></button>
+        <button class="btn" type="button" id="rp-step" aria-controls="rp-stage">Next month</button>
+        <button class="btn" type="button" id="rp-reset" aria-controls="rp-stage">Reset</button>
+        <span class="hint rp-keys">Keys: Space play/pause · R reset · → next</span>
+      </div>
+      <div id="rp-stage" class="rp-stage">
+        <p class="rp-month" id="rp-month">Press Play to add up 2026, month by month.</p>
+        <ol class="bars" id="rp-bars"></ol>
+      </div>
+      <p class="visually-hidden" aria-live="polite" id="rp-live"></p>
+      <p class="source-line">Uses the demo shop's real 2026 orders and the same tests as the chart above. Washington is scored on dollars ($100,000). Ohio is scored on dollars or 200 orders.</p>
+    </section>
+
+    <details class="block" id="per-state">
+      <summary>Per-state numbers</summary>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Per-state numbers">
+        <table id="table">
+          <thead><tr><th scope="col">State</th><th scope="col"><button type="button" class="term" data-tip="tip-test" aria-describedby="tip-test">Test</button></th><th scope="col"><button type="button" class="term" data-tip="tip-window" aria-describedby="tip-window">Window used</button></th><th scope="col" class="num">Sales</th><th scope="col" class="num">Orders</th><th scope="col" class="num"><button type="button" class="term" data-tip="tip-ofline" aria-describedby="tip-ofline">Of line</button></th><th scope="col">Data</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </details>
+
+    <details class="block" id="quality">
+      <summary>What was left out of this file</summary>
+      <ul id="quality-list"></ul>
+    </details>
+
+    <details class="block">
+      <summary>How this works, and its limits</summary>
+      <div class="prose">
+        <p><strong>Sales</strong> are each order's total minus the sales tax charged, which keeps shipping and subtracts discounts. Refunds are taken off at their pre-tax share. Voided orders, and orders that were cancelled and refunded, are left out. A fully refunded order still counts as one transaction, because some states count transactions whether or not money was returned.</p>
+        <p><strong>Windows.</strong> Each state measures over its own period: the current or previous calendar year, the previous calendar year only, a trailing 12 months, the last four completed quarters, or (Connecticut) the 12 months ending 30 September. The window shown is the one that was met, or else the one closest to the line. If that window has already ended, the row says you came close, not that you still have time to go, and it also shows this year so far when the state looks at the current year too.</p>
+        <p><strong>Tests.</strong> Most states use a dollar line only. Some use a dollar line <em>or</em> a transaction count. Connecticut and New York require <em>both</em>. "More than" and "at least" are respected: exactly at the line is over only when the state says "or more". "Near" means 70% or more of the binding test, and still under.</p>
+        <p><strong>Marketplace sales.</strong> States differ on whether sales through a marketplace that already collects tax count toward your own line. The checker applies each state's published rule by default. A conservative toggle counts marketplace sales everywhere. You can add more than one export; each file keeps its own channel rules and the totals are combined by state. Etsy orders are always marketplace sales. A Shopify orders export with no source or sales-channel column is treated as the merchant's own store (direct sales). When that column is present, Shopify orders count as marketplace sales if the channel is Amazon, eBay, Walmart, Etsy or TikTok. If the column is present but blank, and that would change a state's result, the state is shown at the count-everywhere figure with a note that it may include marketplace sales.</p>
+        <p><strong>Not covered.</strong> Physical presence, which creates nexus at any volume. Whether your products are taxable or exempt (several states count only taxable or only retail sales; this tool counts all, which overstates). Local and home-rule jurisdictions. Registration dates, back-tax lookback or amounts owed.</p>
+        <p><a href="method.html">The full method page</a> explains how each threshold is sourced and dated.</p>
+      </div>
+    </details>
+
+    <details class="block">
+      <summary>Sources and dates</summary>
+      <div class="prose">
+        <p>Every threshold cites the state's own page. Rows were last checked on the date shown next to each source; the current table spans <strong id="verified-date"></strong>. Rows marked <span class="tag tag-review">needs review</span> could not be fully confirmed on the official page that day; their numbers come from a dated secondary compilation and are shown so you are not left blind.</p>
+        <ul id="sources" class="sources"></ul>
+      </div>
+    </details>
+    </div>
+
+    <div class="results-side">
+    <section class="summary-card" id="summary" aria-labelledby="summary-h">
+      <h2 id="summary-h">Share this summary</h2>
+      <p class="summary-head" id="summary-head">Over the line in 2 states: Washington and Ohio.</p>
+      <p class="summary-sub" id="summary-sub" hidden></p>
+      <p class="summary-past" id="summary-past">Ohio also crossed in 2025. California crossed in 2024. Ask your accountant about back tax.</p>
+      <label class="summary-opt" id="summary-opt-wrap"><input type="checkbox" id="include-dollars"> Include dollar and order counts in the link</label>
+      <p class="summary-privacy" id="summary-privacy">The link holds state codes, percentages and status only. Dollar amounts stay off unless you tick the box. Invoice rows, names and emails are never included.</p>
+      <div class="summary-acts" id="summary-acts">
+        <button type="button" class="btn btn-primary" id="share">Copy summary link</button>
+        <button type="button" class="btn" id="print">Print or save as PDF</button>
+        <a class="btn" id="looks-off" target="_blank" rel="noopener noreferrer">Something looks off?</a>
+      </div>
+      <p class="summary-note" id="looks-off-note">Opens a public GitHub issue. Reports go to me. Nothing is sent automatically. Use made-up details only.</p>
+      <p class="summary-disc">Not tax or legal advice.</p>
+    </section>
+
+    <details class="block registered-block" id="registered" hidden open>
+      <summary id="registered-sum">Registered</summary>
+      <ul id="registered-list" class="registered-list"></ul>
+    </details>
+    <details class="block no-tax-block" id="no-tax">
+      <summary>States with no sales tax (no registration needed)</summary>
+      <ul id="no-tax-list" class="no-tax-list"></ul>
+    </details>
+
+  <section class="panel" aria-labelledby="input-h">
+    <h2 id="input-h">Now try your own file</h2>
+    <p class="hint">A Shopify orders export or an Etsy sold-orders export (CSV). Add more than one if you sell on several channels. Each file is read here in your browser and never uploaded.</p>
+    <div class="drop" id="drop">
+      <label for="file" class="btn">Choose your Shopify or Etsy export</label>
+      <input id="file" type="file" accept=".csv,text/csv" class="visually-hidden" multiple>
+      <span class="or">or another sample:</span>
+      <button type="button" class="btn" data-sample="samples/demo-shopify-orders.csv">Shopify demo shop</button>
+      <button type="button" class="btn" data-sample="samples/demo-etsy-orders.csv">Etsy demo shop</button>
+    </div>
+    <div class="options">
+      <label class="field">Check as of
+        <input type="date" id="asof">
+      </label>
+      <fieldset class="field">
+        <legend>Marketplace sales (Amazon, Etsy, eBay)</legend>
+        <label><input type="radio" name="mkt" value="state_rules" checked> Follow each state's rule</label>
+        <label><input type="radio" name="mkt" value="include_all"> Count them in every state (worst case)</label>
+      </fieldset>
+    </div>
+  </section>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <div class="foot-row">
+    <p>Not tax or legal advice. Threshold data last checked <span id="foot-date"></span>. No order data leaves your browser.</p>
+    <nav aria-label="Footer"><a href="method.html">How it works</a></nav>
+  </div>
+</footer>
+<div id="tips">
+  <div class="tip" role="tooltip" id="tip-over">Over: at or past the state's published line. Exactly at the line is over only when the state says "or more".</div>
+  <div class="tip" role="tooltip" id="tip-near">Near means 70% or more of the binding test, and still under.</div>
+  <div class="tip" role="tooltip" id="tip-line">The black mark is each state's line: 100% of its published threshold.</div>
+  <div class="tip" role="tooltip" id="tip-window">Each state measures over its own period. The window shown is the one that was met, or else the one closest to the line.</div>
+  <div class="tip" role="tooltip" id="tip-ofline">How much of the binding test has been reached. 100% is the line.</div>
+  <div class="tip" role="tooltip" id="tip-test">Most states use a dollar line only. Some use a dollar line or a transaction count. Connecticut and New York require both.</div>
+</div>
+<noscript><p class="wrap">This checker needs JavaScript, which runs only in your browser. The result above is from a made-up Shopify demo shop.</p></noscript>
+<script src="web/demo-kit.js"></script>
+<script src="web/tips.js"></script>
+<script type="module" src="web/app.js"></script>
+</body>
+</html>

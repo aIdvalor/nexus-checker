@@ -1,0 +1,11 @@
+Sale Date,Order ID,Buyer User ID,Full Name,Number of Items,Payment Method,Date Shipped,Ship City,Ship State,Ship Zipcode,Ship Country,Currency,Order Value,Discount Amount,Shipping,Sales Tax,Order Total,Status,Adjusted Order Total,Order Type
+07/01/26,3000000010,buyer_10,Sample Buyer,1,Etsy Payments,,Sampletown,New York,00000,United States,USD,100.00,0,0,0.00,100.00,Completed,,online
+07/01/26,3000000011,buyer_11,Sample Buyer,1,Etsy Payments,,Sampletown,ny,00000,United States,USD,100.00,0,0,0.00,100.00,Completed,,online
+07/01/26,3000000012,buyer_12,Sample Buyer,1,Etsy Payments,,Sampletown, NY ,00000,United States,USD,100.00,0,0,0.00,100.00,Completed,,online
+07/01/26,3000000013,buyer_13,Sample Buyer,1,Etsy Payments,,Sampletown,District of Columbia,00000,United States,USD,100.00,0,0,0.00,100.00,Completed,,online
+07/01/26,3000000014,buyer_14,Sample Buyer,1,Etsy Payments,,Sampletown,D.C.,00000,United States,USD,100.00,0,0,0.00,100.00,Completed,,online
+07/01/26,3000000015,buyer_15,Sample Buyer,1,Etsy Payments,,Sampletown,Washington DC,00000,United States,USD,100.00,0,0,0.00,100.00,Completed,,online
+07/01/26,3000000016,buyer_16,Sample Buyer,1,Etsy Payments,,Sampletown,texas,00000,United States,USD,100.00,0,0,0.00,100.00,Completed,,online
+07/01/26,3000000017,buyer_17,Sample Buyer,1,Etsy Payments,,Sampletown,Narnia,00000,United States,USD,100.00,0,0,0.00,100.00,Completed,,online
+07/01/26,3000000018,buyer_18,Sample Buyer,1,Etsy Payments,,Sampletown,PR,00000,United States,USD,100.00,0,0,0.00,100.00,Completed,,online
+07/01/26,3000000019,buyer_19,Sample Buyer,1,Etsy Payments,,Sampletown,ON,00000,Canada,USD,100.00,0,0,0.00,100.00,Completed,,online

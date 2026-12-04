@@ -1,0 +1,2 @@
+﻿Name,Email,Financial Status,Paid at,Fulfillment Status,Currency,Subtotal,Shipping,Taxes,Total,Discount Code,Discount Amount,Created at,Lineitem quantity,Lineitem name,Lineitem price,Billing Province,Billing Country,Shipping Province,Shipping Country,Cancelled at,Refunded Amount,Source,Shipping Province Name
+#2431,buyer2431@example.com,paid,2026-06-01 10:00:00 -0800,fulfilled,USD,300.00,0.00,0.00,300.00,,,2026-06-01 09:30:00 -0800,1,"Sample item, large",300.00,NY,US,NY,US,,,web,

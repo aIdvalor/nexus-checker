@@ -1,0 +1,39 @@
+name: "Something looks off: a nexus summary"
+description: Tell us a state, percentage or past-year flag in a shared summary looks wrong.
+title: "[looks off] "
+labels: ["looks-off"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This issue is public.** Anyone can read it. Use made-up details only: no real names, emails, invoice rows or order files.
+        A human (Vlad) reads each report by hand. Nothing is sent automatically, and there is no bot replying.
+        Not tax or legal advice.
+  - type: input
+    id: report_link
+    attributes:
+      label: Summary link
+      description: Filled in from the checker when you can. The default link holds state codes, percentages and status only — no dollar amounts, invoice rows, names or emails.
+    validations:
+      required: true
+  - type: input
+    id: what_you_saw
+    attributes:
+      label: What the summary said
+      description: The headline and flags you were shown (filled in from the page when you can).
+  - type: textarea
+    id: why
+    attributes:
+      label: What looks off?
+      description: Which state, percentage or past-year flag looks wrong, and what the official threshold page says instead. Quote a public help page if you can. Use made-up details only.
+    validations:
+      required: true
+  - type: checkboxes
+    id: ack
+    attributes:
+      label: Confirm
+      options:
+        - label: The details are made up and contain no real names, emails, invoice rows or order files.
+          required: true
+        - label: I understand this issue is public, and that a human (Vlad) reads each one by hand. Nothing is sent automatically.
+          required: true

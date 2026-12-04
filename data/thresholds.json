@@ -1,0 +1,1294 @@
+{
+  "schema_version": 1,
+  "last_verified": "2026-11-14",
+  "disclaimer": "Not tax or legal advice. Economic-nexus thresholds only; physical nexus and local rules are out of scope.",
+  "states": [
+    {
+      "code": "AL",
+      "name": "Alabama",
+      "has_sales_tax": true,
+      "sales_threshold": 250000,
+      "sales_comparison": "gt",
+      "transaction_threshold": null,
+      "transaction_comparison": null,
+      "logic": "sales_only",
+      "measurement_period": "prior_calendar_year",
+      "includable_sales": "retail",
+      "marketplace_sales_counted": false,
+      "marketplace_note": "Sales made through a marketplace facilitator do not count toward the seller's own threshold.",
+      "notes": "Threshold also requires 'specified activities' (e.g. advertising into Alabama); this tool treats the dollar line as the test.",
+      "source_url": "https://www.revenue.alabama.gov/sales-use/simplified-sellers-use-tax-ssut/",
+      "secondary_source": {
+        "name": "Sales Tax Institute, Economic Nexus State by State Chart (as of 2026-08-01)",
+        "url": "https://www.salestaxinstitute.com/resources/economic-nexus-state-guide"
+      },
+      "source_check": {
+        "fetched_on": "2026-11-14",
+        "threshold_found_on_page": true
+      },
+      "last_verified": "2026-11-14",
+      "status": "verified",
+      "open_questions": []
+    },
+    {
+      "code": "AK",
+      "name": "Alaska",
+      "has_sales_tax": false,
+      "notes": "No statewide sales tax. Many local governments tax remote sales through the Alaska Remote Seller Sales Tax Commission: $100,000 in statewide gross sales, current or prior calendar year (transaction test removed 2025-01-01). Shown for information; not scored.",
+      "source_url": "https://arsstc.org/faq/",
+      "last_verified": "2026-11-14",
+      "status": "no_sales_tax"
+    },
+    {
+      "code": "AZ",
+      "name": "Arizona",
+      "has_sales_tax": true,
+      "sales_threshold": 100000,
+      "sales_comparison": "gt",
+      "transaction_threshold": null,
+      "transaction_comparison": null,
+      "logic": "sales_only",
+      "measurement_period": "current_or_prior_calendar_year",
+      "includable_sales": "gross",
+      "marketplace_sales_counted": false,
+      "marketplace_note": "Sales made through a marketplace facilitator do not count toward the seller's own threshold.",
+      "notes": "Arizona calls it transaction privilege tax (TPT). Sales through a marketplace facilitator are excluded from the remote seller's threshold.",
+      "source_url": "https://azdor.gov/business/transaction-privilege-tax/retail-sales-subject-tpt/out-state-sellers/economic-threshold",
+      "secondary_source": {
+        "name": "Sales Tax Institute, Economic Nexus State by State Chart (as of 2026-08-01)",
+        "url": "https://www.salestaxinstitute.com/resources/economic-nexus-state-guide"
+      },
+      "source_check": {
+        "fetched_on": "2026-11-14",
+        "threshold_found_on_page": true
+      },
+      "last_verified": "2026-11-14",
+      "status": "verified",
+      "open_questions": []
+    },
+    {
+      "code": "AR",
+      "name": "Arkansas",
+      "has_sales_tax": true,
+      "sales_threshold": 100000,
+      "sales_comparison": "gte",
+      "transaction_threshold": 200,
+      "transaction_comparison": "gte",
+      "logic": "or",
+      "measurement_period": "current_or_prior_calendar_year",
+      "includable_sales": "taxable",
+      "marketplace_sales_counted": false,
+      "marketplace_note": "Sales made through a marketplace facilitator do not count toward the seller's own threshold.",
+      "notes": "Taxable sales only; this tool cannot tell taxable from exempt items, so it counts all.",
+      "source_url": "https://www.dfa.arkansas.gov/excise-tax/sales-and-use-tax/remote-sellers/",
+      "secondary_source": {
+        "name": "Sales Tax Institute, Economic Nexus State by State Chart (as of 2026-08-01)",
+        "url": "https://www.salestaxinstitute.com/resources/economic-nexus-state-guide"
+      },
+      "source_check": {
+        "fetched_on": "2026-11-14",
+        "threshold_found_on_page": true
+      },
+      "last_verified": "2026-11-14",
+      "status": "verified",
+      "open_questions": []
+    },
+    {
+      "code": "CA",
+      "name": "California",
+      "has_sales_tax": true,
+      "sales_threshold": 500000,
+      "sales_comparison": "gt",
+      "transaction_threshold": null,
+      "transaction_comparison": null,
+      "logic": "sales_only",
+      "measurement_period": "current_or_prior_calendar_year",
+      "includable_sales": "gross",
+      "marketplace_sales_counted": true,
+      "marketplace_note": "Sales made through a marketplace facilitator count toward this state's threshold.",
+      "notes": "Counts sales of tangible personal property including marketplace sales.",
+      "source_url": "https://www.cdtfa.ca.gov/industry/wayfair.htm",
+      "secondary_source": {
+        "name": "Sales Tax Institute, Economic Nexus State by State Chart (as of 2026-08-01)",
+        "url": "https://www.salestaxinstitute.com/resources/economic-nexus-state-guide"
+      },
+      "source_check": {
+        "fetched_on": "2026-11-14",
+        "threshold_found_on_page": true
+      },
+      "last_verified": "2026-11-14",
+      "status": "verified",
+      "open_questions": []
+    },
+    {
+      "code": "CO",
+      "name": "Colorado",
+      "has_sales_tax": true,
+      "sales_threshold": 100000,
+      "sales_comparison": "gt",
+      "transaction_threshold": null,
+      "transaction_comparison": null,
+      "logic": "sales_only",
+      "measurement_period": "current_or_prior_calendar_year",
+      "includable_sales": "retail",
+      "marketplace_sales_counted": false,
+      "marketplace_note": "Sales made through a marketplace facilitator do not count toward the seller's own threshold.",
+      "notes": "Colorado home-rule cities may have their own rules (out of scope). The threshold is more than $100,000 in retail sales in the current or previous calendar year, counting all retail sales whether or not they are taxable. Marketplace-facilitated sales do not count toward a seller's own threshold.",
+      "source_url": "https://tax.colorado.gov/sites/default/files/documents/Sales_Tax_Guide_May_2026.pdf",
+      "secondary_source": {
+        "name": "Sales Tax Institute, Economic Nexus State by State Chart (as of 2026-08-01)",
+        "url": "https://www.salestaxinstitute.com/resources/economic-nexus-state-guide"
+      },
+      "source_check": {
+        "fetched_on": "2026-11-16",
+        "threshold_found_on_page": true
+      },
+      "last_verified": "2026-11-16",
+      "status": "verified",
+      "open_questions": []
+    },
+    {
+      "code": "CT",
+      "name": "Connecticut",
+      "has_sales_tax": true,
+      "sales_threshold": 100000,
+      "sales_comparison": "gte",
+      "transaction_threshold": 200,
+      "transaction_comparison": "gte",
+      "logic": "and",
+      "measurement_period": "12_months_ending_sep_30",
+      "includable_sales": "retail",
+      "marketplace_sales_counted": true,
+      "marketplace_note": "Sales made through a marketplace facilitator count toward this state's threshold.",
+      "notes": "One of the few AND tests: both $100,000 and 200 transactions in the 12 months ending September 30.",
+      "source_url": "https://portal.ct.gov/-/media/DRS/Publications/OCG/OCG-8.pdf",
+      "secondary_source": {
+        "name": "Sales Tax Institute, Economic Nexus State by State Chart (as of 2026-08-01)",
+        "url": "https://www.salestaxinstitute.com/resources/economic-nexus-state-guide"
+      },
+      "source_check": {
+        "fetched_on": "2026-11-14",
+        "threshold_found_on_page": true
+      },
+      "last_verified": "2026-11-14",
+      "status": "verified",
+      "open_questions": []
+    },
+    {
+      "code": "DE",
+      "name": "Delaware",
+      "has_sales_tax": false,
+      "notes": "No sales tax (Delaware levies a gross receipts tax on sellers, out of scope).",
+      "source_url": "https://revenue.delaware.gov/",
+      "last_verified": "2026-11-14",
+      "status": "no_sales_tax"
+    },
+    {
+      "code": "DC",
+      "name": "District of Columbia",
+      "has_sales_tax": true,
+      "sales_threshold": 100000,
+      "sales_comparison": "gt",
+      "transaction_threshold": 200,
+      "transaction_comparison": "gte",
+      "logic": "or",
+      "measurement_period": "current_or_prior_calendar_year",
+      "includable_sales": "retail",
+      "marketplace_sales_counted": true,
+      "marketplace_note": "Sales made through a marketplace facilitator count toward this state's threshold.",
+      "notes": "",
+      "source_url": "https://otr.cfo.dc.gov/sites/default/files/dc/sites/otr/page_content/attachments/Wayfair%20Response%20Notice%20%281%202%202019%29_0.pdf",
+      "secondary_source": {
+        "name": "Sales Tax Institute, Economic Nexus State by State Chart (as of 2026-08-01)",
+        "url": "https://www.salestaxinstitute.com/resources/economic-nexus-state-guide"
+      },
+      "source_check": {
+        "fetched_on": "2026-11-14",
+        "threshold_found_on_page": true
+      },
+      "last_verified": "2026-11-14",
+      "status": "verified",
+      "open_questions": []
+    },
+    {
+      "code": "FL",
+      "name": "Florida",
+      "has_sales_tax": true,
+      "sales_threshold": 100000,
+      "sales_comparison": "gt",
+      "transaction_threshold": null,
+      "transaction_comparison": null,
+      "logic": "sales_only",
+      "measurement_period": "prior_calendar_year",
+      "includable_sales": "taxable",
+      "marketplace_sales_counted": false,
+      "marketplace_note": "Sales made through a marketplace facilitator do not count toward the seller's own threshold.",
+      "notes": "Taxable remote sales in the previous calendar year; marketplace sales excluded.",
+      "source_url": "https://floridarevenue.com/taxes/tips/Documents/TIP_21A01-03.pdf",
+      "secondary_source": {
+        "name": "Sales Tax Institute, Economic Nexus State by State Chart (as of 2026-08-01)",
+        "url": "https://www.salestaxinstitute.com/resources/economic-nexus-state-guide"
+      },
+      "source_check": {
+        "fetched_on": "2026-11-14",
+        "threshold_found_on_page": true
+      },
+      "last_verified": "2026-11-14",
+      "status": "verified",
+      "open_questions": []
+    },
+    {
+      "code": "GA",
+      "name": "Georgia",
+      "has_sales_tax": true,
+      "sales_threshold": 100000,
+      "sales_comparison": "gt",
+      "transaction_threshold": 200,
+      "transaction_comparison": "gte",
+      "logic": "or",
+      "measurement_period": "current_or_prior_calendar_year",
+      "includable_sales": "retail",
+      "marketplace_sales_counted": false,
+      "marketplace_note": "Sales made through a marketplace facilitator do not count toward the seller's own threshold.",
+      "notes": "",
+      "source_url": "https://dor.georgia.gov/document/document-sut-pb/sut-2019-02/download",
+      "secondary_source": {
+        "name": "Sales Tax Institute, Economic Nexus State by State Chart (as of 2026-08-01)",
+        "url": "https://www.salestaxinstitute.com/resources/economic-nexus-state-guide"
+      },
+      "source_check": {
+        "fetched_on": "2026-11-14",
+        "threshold_found_on_page": true
+      },
+      "last_verified": "2026-11-14",
+      "status": "verified",
+      "open_questions": []
+    },
+    {
+      "code": "HI",
+      "name": "Hawaii",
+      "has_sales_tax": true,
+      "sales_threshold": 100000,
+      "sales_comparison": "gte",
+      "transaction_threshold": 200,
+      "transaction_comparison": "gte",
+      "logic": "or",
+      "measurement_period": "current_or_prior_calendar_year",
+      "includable_sales": "gross",
+      "marketplace_sales_counted": true,
+      "marketplace_note": "Sales made through a marketplace facilitator count toward this state's threshold.",
+      "notes": "Hawaii's tax is the general excise tax (GET).",
+      "source_url": "https://files.hawaii.gov/tax/news/announce/ann18-10_amended.pdf",
+      "secondary_source": {
+        "name": "Sales Tax Institute, Economic Nexus State by State Chart (as of 2026-08-01)",
+        "url": "https://www.salestaxinstitute.com/resources/economic-nexus-state-guide"
+      },
+      "source_check": {
+        "fetched_on": "2026-11-14",
+        "threshold_found_on_page": true
+      },
+      "last_verified": "2026-11-14",
+      "status": "verified",
+      "open_questions": []
+    },
+    {
+      "code": "ID",
+      "name": "Idaho",
+      "has_sales_tax": true,
+      "sales_threshold": 100000,
+      "sales_comparison": "gt",
+      "transaction_threshold": null,
+      "transaction_comparison": null,
+      "logic": "sales_only",
+      "measurement_period": "current_or_prior_calendar_year",
+      "includable_sales": "gross",
+      "marketplace_sales_counted": true,
+      "marketplace_note": "Sales made through a marketplace facilitator count toward this state's threshold.",
+      "notes": "",
+      "source_url": "https://tax.idaho.gov/taxes/sales-use/guides-for-certain-groups/online-sellers/online-guide/",
+      "secondary_source": {
+        "name": "Sales Tax Institute, Economic Nexus State by State Chart (as of 2026-08-01)",
+        "url": "https://www.salestaxinstitute.com/resources/economic-nexus-state-guide"
+      },
+      "source_check": {
+        "fetched_on": "2026-11-14",
+        "threshold_found_on_page": true
+      },
+      "last_verified": "2026-11-14",
+      "status": "verified",
+      "open_questions": []
+    },
+    {
+      "code": "IL",
+      "name": "Illinois",
+      "has_sales_tax": true,
+      "sales_threshold": 100000,
+      "sales_comparison": "gte",
+      "transaction_threshold": null,
+      "transaction_comparison": null,
+      "logic": "sales_only",
+      "measurement_period": "prior_4_completed_quarters",
+      "includable_sales": "retail",
+      "marketplace_sales_counted": false,
+      "marketplace_note": "Sales made through a marketplace facilitator do not count toward the seller's own threshold.",
+      "notes": "The 200-transaction test was removed effective 2026-01-01. Illinois tests the preceding 12-month period at the end of each quarter.",
+      "source_url": "https://tax.illinois.gov/research/publications/bulletins/fy-2026-12.html",
+      "secondary_source": {
+        "name": "Sales Tax Institute, Economic Nexus State by State Chart (as of 2026-08-01)",
+        "url": "https://www.salestaxinstitute.com/resources/economic-nexus-state-guide"
+      },
+      "source_check": {
+        "fetched_on": "2026-11-14",
+        "threshold_found_on_page": true
+      },
+      "last_verified": "2026-11-14",
+      "status": "verified",
+      "open_questions": []
+    },
+    {
+      "code": "IN",
+      "name": "Indiana",
+      "has_sales_tax": true,
+      "sales_threshold": 100000,
+      "sales_comparison": "gt",
+      "transaction_threshold": null,
+      "transaction_comparison": null,
+      "logic": "sales_only",
+      "measurement_period": "current_or_prior_calendar_year",
+      "includable_sales": "gross",
+      "marketplace_sales_counted": false,
+      "marketplace_note": "Sales made through a marketplace facilitator do not count toward the seller's own threshold.",
+      "notes": "200-transaction test removed effective 2024-01-01.",
+      "source_url": "https://www.in.gov/dor/i-am-a/business-corp/remote-sellers/",
+      "secondary_source": {
+        "name": "Sales Tax Institute, Economic Nexus State by State Chart (as of 2026-08-01)",
+        "url": "https://www.salestaxinstitute.com/resources/economic-nexus-state-guide"
+      },
+      "source_check": {
+        "fetched_on": "2026-11-14",
+        "threshold_found_on_page": true
+      },
+      "last_verified": "2026-11-14",
+      "status": "verified",
+      "open_questions": []
+    },
+    {
+      "code": "IA",
+      "name": "Iowa",
+      "has_sales_tax": true,
+      "sales_threshold": 100000,
+      "sales_comparison": "gte",
+      "transaction_threshold": null,
+      "transaction_comparison": null,
+      "logic": "sales_only",
+      "measurement_period": "current_or_prior_calendar_year",
+      "includable_sales": "gross",
+      "marketplace_sales_counted": true,
+      "marketplace_note": "Sales made through a marketplace facilitator count toward this state's threshold.",
+      "notes": "",
+      "source_url": "https://tax.iowa.gov/remote-sellers",
+      "secondary_source": {
+        "name": "Sales Tax Institute, Economic Nexus State by State Chart (as of 2026-08-01)",
+        "url": "https://www.salestaxinstitute.com/resources/economic-nexus-state-guide"
+      },
+      "source_check": {
+        "fetched_on": "2026-11-14",
+        "threshold_found_on_page": true
+      },
+      "last_verified": "2026-11-14",
+      "status": "verified",
+      "open_questions": []
+    },
+    {
+      "code": "KS",
+      "name": "Kansas",
+      "has_sales_tax": true,
+      "sales_threshold": 100000,
+      "sales_comparison": "gt",
+      "transaction_threshold": null,
+      "transaction_comparison": null,
+      "logic": "sales_only",
+      "measurement_period": "current_or_prior_calendar_year",
+      "includable_sales": "gross",
+      "marketplace_sales_counted": true,
+      "marketplace_note": "Sales made through a marketplace facilitator count toward this state's threshold.",
+      "notes": "",
+      "source_url": "https://www.ksrevenue.org/taxnotices/notice21-14.pdf",
+      "secondary_source": {
+        "name": "Sales Tax Institute, Economic Nexus State by State Chart (as of 2026-08-01)",
+        "url": "https://www.salestaxinstitute.com/resources/economic-nexus-state-guide"
+      },
+      "source_check": {
+        "fetched_on": "2026-11-14",
+        "threshold_found_on_page": true
+      },
+      "last_verified": "2026-11-14",
+      "status": "verified",
+      "open_questions": []
+    },
+    {
+      "code": "KY",
+      "name": "Kentucky",
+      "has_sales_tax": true,
+      "sales_threshold": 100000,
+      "sales_comparison": "gt",
+      "transaction_threshold": null,
+      "transaction_comparison": null,
+      "logic": "sales_only",
+      "measurement_period": "current_or_prior_calendar_year",
+      "includable_sales": "gross",
+      "marketplace_sales_counted": true,
+      "marketplace_note": "Sales made through a marketplace facilitator count toward this state's threshold.",
+      "notes": "The 200-transaction test was repealed effective 2026-08-01. The $100,000 gross-receipts test and its previous-or-current calendar year window are unchanged, so 2025 and 2026 sales still count toward the dollar test. Marketplace-facilitated sales are included. Sellers whose only nexus was the transaction test are no longer required to register.",
+      "source_url": "https://apps.legislature.ky.gov/LAW/STATUTES/statute.aspx?id=58190",
+      "secondary_source": {
+        "name": "Sales Tax Institute, Economic Nexus State by State Chart (as of 2026-08-01)",
+        "url": "https://www.salestaxinstitute.com/resources/economic-nexus-state-guide"
+      },
+      "source_check": {
+        "fetched_on": "2026-11-14",
+        "threshold_found_on_page": true
+      },
+      "last_verified": "2026-11-14",
+      "status": "verified",
+      "open_questions": []
+    },
+    {
+      "code": "LA",
+      "name": "Louisiana",
+      "has_sales_tax": true,
+      "sales_threshold": 100000,
+      "sales_comparison": "gt",
+      "transaction_threshold": null,
+      "transaction_comparison": null,
+      "logic": "sales_only",
+      "measurement_period": "current_or_prior_calendar_year",
+      "includable_sales": "gross",
+      "marketplace_sales_counted": false,
+      "marketplace_note": "Sales made through a marketplace facilitator do not count toward the seller's own threshold.",
+      "notes": "200-transaction test removed effective 2023-08-01, confirmed by 2025 Act 433. Remote sellers register with the Louisiana Sales and Use Tax Commission for Remote Sellers. The Commission's FAQ still mentions the old 200-transaction test, but official 2025 legislation and the 2026 R-1116 form use only the $100,000 gross-revenue test. Marketplace-facilitated sales are excluded from the seller's own threshold.",
+      "source_url": "https://legis.la.gov/legis/ViewDocument.aspx?d=1428596",
+      "secondary_source": {
+        "name": "Sales Tax Institute, Economic Nexus State by State Chart (as of 2026-08-01)",
+        "url": "https://www.salestaxinstitute.com/resources/economic-nexus-state-guide"
+      },
+      "source_check": {
+        "fetched_on": "2026-11-14",
+        "threshold_found_on_page": true
+      },
+      "last_verified": "2026-11-14",
+      "status": "verified",
+      "open_questions": []
+    },
+    {
+      "code": "ME",
+      "name": "Maine",
+      "has_sales_tax": true,
+      "sales_threshold": 100000,
+      "sales_comparison": "gt",
+      "transaction_threshold": null,
+      "transaction_comparison": null,
+      "logic": "sales_only",
+      "measurement_period": "current_or_prior_calendar_year",
+      "includable_sales": "gross",
+      "marketplace_sales_counted": false,
+      "marketplace_note": "Sales made through a marketplace facilitator do not count toward the seller's own threshold.",
+      "notes": "200-transaction test removed effective 2022-01-01. A marketplace seller counts only direct sales toward the $100,000 gross-sales test.",
+      "source_url": "https://www.maine.gov/revenue/faq/marketplace",
+      "secondary_source": {
+        "name": "Sales Tax Institute, Economic Nexus State by State Chart (as of 2026-08-01)",
+        "url": "https://www.salestaxinstitute.com/resources/economic-nexus-state-guide"
+      },
+      "source_check": {
+        "fetched_on": "2026-11-14",
+        "threshold_found_on_page": true
+      },
+      "last_verified": "2026-11-14",
+      "status": "verified",
+      "open_questions": []
+    },
+    {
+      "code": "MD",
+      "name": "Maryland",
+      "has_sales_tax": true,
+      "sales_threshold": 100000,
+      "sales_comparison": "gt",
+      "transaction_threshold": 200,
+      "transaction_comparison": "gte",
+      "logic": "or",
+      "measurement_period": "current_or_prior_calendar_year",
+      "includable_sales": "gross",
+      "marketplace_sales_counted": true,
+      "marketplace_note": "Sales made through a marketplace facilitator count toward this state's threshold.",
+      "notes": "",
+      "source_url": "https://www.marylandcomptroller.gov/legal-library/sut-ta-sep-01-2018.html",
+      "secondary_source": {
+        "name": "Sales Tax Institute, Economic Nexus State by State Chart (as of 2026-08-01)",
+        "url": "https://www.salestaxinstitute.com/resources/economic-nexus-state-guide"
+      },
+      "source_check": {
+        "fetched_on": "2026-11-14",
+        "threshold_found_on_page": true
+      },
+      "last_verified": "2026-11-14",
+      "status": "verified",
+      "open_questions": []
+    },
+    {
+      "code": "MA",
+      "name": "Massachusetts",
+      "has_sales_tax": true,
+      "sales_threshold": 100000,
+      "sales_comparison": "gt",
+      "transaction_threshold": null,
+      "transaction_comparison": null,
+      "logic": "sales_only",
+      "measurement_period": "current_or_prior_calendar_year",
+      "includable_sales": "gross",
+      "marketplace_sales_counted": false,
+      "marketplace_note": "Sales made through a marketplace facilitator do not count toward the seller's own threshold.",
+      "notes": "Marketplace sales excluded when the marketplace facilitator is collecting.",
+      "source_url": "https://www.mass.gov/regulations/830-CMR-64h19-remote-retailers-and-marketplace-facilitators",
+      "secondary_source": {
+        "name": "Sales Tax Institute, Economic Nexus State by State Chart (as of 2026-08-01)",
+        "url": "https://www.salestaxinstitute.com/resources/economic-nexus-state-guide"
+      },
+      "source_check": {
+        "fetched_on": "2026-11-14",
+        "threshold_found_on_page": true
+      },
+      "last_verified": "2026-11-14",
+      "status": "verified",
+      "open_questions": []
+    },
+    {
+      "code": "MI",
+      "name": "Michigan",
+      "has_sales_tax": true,
+      "sales_threshold": 100000,
+      "sales_comparison": "gt",
+      "transaction_threshold": 200,
+      "transaction_comparison": "gte",
+      "logic": "or",
+      "measurement_period": "prior_calendar_year",
+      "includable_sales": "gross",
+      "marketplace_sales_counted": true,
+      "marketplace_note": "Sales made through a marketplace facilitator count toward this state's threshold.",
+      "notes": "",
+      "source_url": "https://www.michigan.gov/taxes/business-taxes/sales-use-tax/information/remote-seller-faq",
+      "secondary_source": {
+        "name": "Sales Tax Institute, Economic Nexus State by State Chart (as of 2026-08-01)",
+        "url": "https://www.salestaxinstitute.com/resources/economic-nexus-state-guide"
+      },
+      "source_check": {
+        "fetched_on": "2026-11-14",
+        "threshold_found_on_page": true
+      },
+      "last_verified": "2026-11-14",
+      "status": "verified",
+      "open_questions": []
+    },
+    {
+      "code": "MN",
+      "name": "Minnesota",
+      "has_sales_tax": true,
+      "sales_threshold": 100000,
+      "sales_comparison": "gt",
+      "transaction_threshold": 200,
+      "transaction_comparison": "gte",
+      "logic": "or",
+      "measurement_period": "prior_4_completed_quarters",
+      "includable_sales": "retail",
+      "marketplace_sales_counted": true,
+      "marketplace_note": "Sales made through a marketplace facilitator count toward this state's threshold.",
+      "notes": "12 months ending on the last day of the most recently completed calendar quarter.",
+      "source_url": "https://www.revenue.state.mn.us/sales-tax-faqs-remote-sellers",
+      "secondary_source": {
+        "name": "Sales Tax Institute, Economic Nexus State by State Chart (as of 2026-08-01)",
+        "url": "https://www.salestaxinstitute.com/resources/economic-nexus-state-guide"
+      },
+      "source_check": {
+        "fetched_on": "2026-11-14",
+        "threshold_found_on_page": true
+      },
+      "last_verified": "2026-11-14",
+      "status": "verified",
+      "open_questions": []
+    },
+    {
+      "code": "MS",
+      "name": "Mississippi",
+      "has_sales_tax": true,
+      "sales_threshold": 250000,
+      "sales_comparison": "gt",
+      "transaction_threshold": null,
+      "transaction_comparison": null,
+      "logic": "sales_only",
+      "measurement_period": "trailing_12_months",
+      "includable_sales": "gross",
+      "marketplace_sales_counted": false,
+      "marketplace_note": "Sales made through a marketplace facilitator do not count toward the seller's own threshold.",
+      "notes": "Threshold is sales into the state exceeding $250,000 in any twelve-month period, counting total sales (wholesale, taxable, and exempt). Sales made through a marketplace facilitator are sales of the facilitator, not the seller.",
+      "source_url": "https://www.dor.ms.gov/business/business-tax-frequently-asked-questions",
+      "secondary_source": {
+        "name": "Sales Tax Institute, Economic Nexus State by State Chart (as of 2026-08-01)",
+        "url": "https://www.salestaxinstitute.com/resources/economic-nexus-state-guide"
+      },
+      "source_check": {
+        "fetched_on": "2026-11-14",
+        "threshold_found_on_page": true
+      },
+      "last_verified": "2026-11-14",
+      "status": "verified",
+      "open_questions": []
+    },
+    {
+      "code": "MO",
+      "name": "Missouri",
+      "has_sales_tax": true,
+      "sales_threshold": 100000,
+      "sales_comparison": "gt",
+      "transaction_threshold": null,
+      "transaction_comparison": null,
+      "logic": "sales_only",
+      "measurement_period": "prior_4_completed_quarters",
+      "includable_sales": "taxable",
+      "marketplace_sales_counted": true,
+      "marketplace_note": "Sales made through a marketplace facilitator count toward this state's threshold.",
+      "notes": "Tested at the end of each quarter on the preceding 12 months. Taxable sales only.",
+      "source_url": "https://dor.mo.gov/faq/taxation/business/remote-seller-and-marketplace-facilitator.html",
+      "secondary_source": {
+        "name": "Sales Tax Institute, Economic Nexus State by State Chart (as of 2026-08-01)",
+        "url": "https://www.salestaxinstitute.com/resources/economic-nexus-state-guide"
+      },
+      "source_check": {
+        "fetched_on": "2026-11-14",
+        "threshold_found_on_page": true
+      },
+      "last_verified": "2026-11-14",
+      "status": "verified",
+      "open_questions": []
+    },
+    {
+      "code": "MT",
+      "name": "Montana",
+      "has_sales_tax": false,
+      "notes": "No general sales tax.",
+      "source_url": "https://mtrevenue.gov/",
+      "last_verified": "2026-11-14",
+      "status": "no_sales_tax"
+    },
+    {
+      "code": "NE",
+      "name": "Nebraska",
+      "has_sales_tax": true,
+      "sales_threshold": 100000,
+      "sales_comparison": "gt",
+      "transaction_threshold": 200,
+      "transaction_comparison": "gte",
+      "logic": "or",
+      "measurement_period": "current_or_prior_calendar_year",
+      "includable_sales": "retail",
+      "marketplace_sales_counted": true,
+      "marketplace_note": "Sales made through a marketplace facilitator count toward this state's threshold.",
+      "notes": "",
+      "source_url": "https://revenue.nebraska.gov/businesses/sales-and-use-tax/notice-remote-sellers-and-marketplace-facilitators",
+      "secondary_source": {
+        "name": "Sales Tax Institute, Economic Nexus State by State Chart (as of 2026-08-01)",
+        "url": "https://www.salestaxinstitute.com/resources/economic-nexus-state-guide"
+      },
+      "source_check": {
+        "fetched_on": "2026-11-14",
+        "threshold_found_on_page": true
+      },
+      "last_verified": "2026-11-14",
+      "status": "verified",
+      "open_questions": []
+    },
+    {
+      "code": "NV",
+      "name": "Nevada",
+      "has_sales_tax": true,
+      "sales_threshold": 100000,
+      "sales_comparison": "gt",
+      "transaction_threshold": 200,
+      "transaction_comparison": "gte",
+      "logic": "or",
+      "measurement_period": "current_or_prior_calendar_year",
+      "includable_sales": "retail",
+      "marketplace_sales_counted": true,
+      "marketplace_note": "Sales made through a marketplace facilitator count toward this state's threshold.",
+      "notes": "",
+      "source_url": "https://tax.nv.gov/remote-sellers/",
+      "secondary_source": {
+        "name": "Sales Tax Institute, Economic Nexus State by State Chart (as of 2026-08-01)",
+        "url": "https://www.salestaxinstitute.com/resources/economic-nexus-state-guide"
+      },
+      "source_check": {
+        "fetched_on": "2026-11-14",
+        "threshold_found_on_page": true
+      },
+      "last_verified": "2026-11-14",
+      "status": "verified",
+      "open_questions": []
+    },
+    {
+      "code": "NH",
+      "name": "New Hampshire",
+      "has_sales_tax": false,
+      "notes": "No general sales tax.",
+      "source_url": "https://www.revenue.nh.gov/",
+      "last_verified": "2026-11-14",
+      "status": "no_sales_tax"
+    },
+    {
+      "code": "NJ",
+      "name": "New Jersey",
+      "has_sales_tax": true,
+      "sales_threshold": 100000,
+      "sales_comparison": "gt",
+      "transaction_threshold": 200,
+      "transaction_comparison": "gte",
+      "logic": "or",
+      "measurement_period": "current_or_prior_calendar_year",
+      "includable_sales": "gross",
+      "marketplace_sales_counted": true,
+      "marketplace_note": "Sales made through a marketplace facilitator count toward this state's threshold.",
+      "notes": "",
+      "source_url": "https://www.nj.gov/treasury/taxation/remotesellers.shtml",
+      "secondary_source": {
+        "name": "Sales Tax Institute, Economic Nexus State by State Chart (as of 2026-08-01)",
+        "url": "https://www.salestaxinstitute.com/resources/economic-nexus-state-guide"
+      },
+      "source_check": {
+        "fetched_on": "2026-11-14",
+        "threshold_found_on_page": true
+      },
+      "last_verified": "2026-11-14",
+      "status": "verified",
+      "open_questions": []
+    },
+    {
+      "code": "NM",
+      "name": "New Mexico",
+      "has_sales_tax": true,
+      "sales_threshold": 100000,
+      "sales_comparison": "gte",
+      "transaction_threshold": null,
+      "transaction_comparison": null,
+      "logic": "sales_only",
+      "measurement_period": "prior_calendar_year",
+      "includable_sales": "taxable",
+      "marketplace_sales_counted": false,
+      "marketplace_note": "Sales made through a marketplace facilitator do not count toward the seller's own threshold.",
+      "notes": "New Mexico's tax is gross receipts tax (GRT).",
+      "source_url": "https://www.tax.newmexico.gov/businesses/gross-receipts-overview/",
+      "secondary_source": {
+        "name": "Sales Tax Institute, Economic Nexus State by State Chart (as of 2026-08-01)",
+        "url": "https://www.salestaxinstitute.com/resources/economic-nexus-state-guide"
+      },
+      "source_check": {
+        "fetched_on": "2026-11-14",
+        "threshold_found_on_page": true
+      },
+      "last_verified": "2026-11-14",
+      "status": "verified",
+      "open_questions": []
+    },
+    {
+      "code": "NY",
+      "name": "New York",
+      "has_sales_tax": true,
+      "sales_threshold": 500000,
+      "sales_comparison": "gt",
+      "transaction_threshold": 100,
+      "transaction_comparison": "gt",
+      "logic": "and",
+      "measurement_period": "prior_4_completed_quarters",
+      "includable_sales": "gross",
+      "marketplace_sales_counted": true,
+      "marketplace_note": "Sales made through a marketplace facilitator count toward this state's threshold.",
+      "notes": "AND test: more than $500,000 and more than 100 sales in the immediately preceding four sales-tax quarters. NY sales-tax quarters run Mar-May, Jun-Aug, Sep-Nov, Dec-Feb.",
+      "source_url": "https://www.tax.ny.gov/pubs_and_bulls/publications/sales/nexus.htm",
+      "secondary_source": {
+        "name": "Sales Tax Institute, Economic Nexus State by State Chart (as of 2026-08-01)",
+        "url": "https://www.salestaxinstitute.com/resources/economic-nexus-state-guide"
+      },
+      "source_check": {
+        "fetched_on": "2026-11-14",
+        "threshold_found_on_page": true
+      },
+      "last_verified": "2026-11-14",
+      "status": "verified",
+      "open_questions": []
+    },
+    {
+      "code": "NC",
+      "name": "North Carolina",
+      "has_sales_tax": true,
+      "sales_threshold": 100000,
+      "sales_comparison": "gt",
+      "transaction_threshold": null,
+      "transaction_comparison": null,
+      "logic": "sales_only",
+      "measurement_period": "current_or_prior_calendar_year",
+      "includable_sales": "gross",
+      "marketplace_sales_counted": true,
+      "marketplace_note": "Sales made through a marketplace facilitator count toward this state's threshold.",
+      "notes": "200-transaction test removed effective 2024-07-01.",
+      "source_url": "https://www.ncdor.gov/taxes-forms/sales-and-use-tax/remote-sales",
+      "secondary_source": {
+        "name": "Sales Tax Institute, Economic Nexus State by State Chart (as of 2026-08-01)",
+        "url": "https://www.salestaxinstitute.com/resources/economic-nexus-state-guide"
+      },
+      "source_check": {
+        "fetched_on": "2026-11-14",
+        "threshold_found_on_page": true
+      },
+      "last_verified": "2026-11-14",
+      "status": "verified",
+      "open_questions": []
+    },
+    {
+      "code": "ND",
+      "name": "North Dakota",
+      "has_sales_tax": true,
+      "sales_threshold": 100000,
+      "sales_comparison": "gt",
+      "transaction_threshold": null,
+      "transaction_comparison": null,
+      "logic": "sales_only",
+      "measurement_period": "current_or_prior_calendar_year",
+      "includable_sales": "taxable",
+      "marketplace_sales_counted": false,
+      "marketplace_note": "Sales made through a marketplace facilitator do not count toward the seller's own threshold.",
+      "notes": "",
+      "source_url": "https://www.tax.nd.gov/remoteseller",
+      "secondary_source": {
+        "name": "Sales Tax Institute, Economic Nexus State by State Chart (as of 2026-08-01)",
+        "url": "https://www.salestaxinstitute.com/resources/economic-nexus-state-guide"
+      },
+      "source_check": {
+        "fetched_on": "2026-11-14",
+        "threshold_found_on_page": true
+      },
+      "last_verified": "2026-11-14",
+      "status": "verified",
+      "open_questions": []
+    },
+    {
+      "code": "OH",
+      "name": "Ohio",
+      "has_sales_tax": true,
+      "sales_threshold": 100000,
+      "sales_comparison": "gt",
+      "transaction_threshold": 200,
+      "transaction_comparison": "gte",
+      "logic": "or",
+      "measurement_period": "current_or_prior_calendar_year",
+      "includable_sales": "retail",
+      "marketplace_sales_counted": true,
+      "marketplace_note": "Sales made through a marketplace facilitator count toward this state's threshold.",
+      "notes": "Substantial nexus is presumed if gross receipts from sales of tangible personal property for storage, use, or consumption in Ohio, or from services realized in Ohio, exceed $100,000, or if there are 200 or more separate such transactions, in the current or preceding calendar year. The official statute does not limit the dollar test to taxable receipts.",
+      "source_url": "https://codes.ohio.gov/ohio-revised-code/section-5741.01",
+      "secondary_source": {
+        "name": "Sales Tax Institute, Economic Nexus State by State Chart (as of 2026-08-01)",
+        "url": "https://www.salestaxinstitute.com/resources/economic-nexus-state-guide"
+      },
+      "source_check": {
+        "fetched_on": "2026-11-14",
+        "threshold_found_on_page": true
+      },
+      "last_verified": "2026-11-14",
+      "status": "verified",
+      "open_questions": []
+    },
+    {
+      "code": "OK",
+      "name": "Oklahoma",
+      "has_sales_tax": true,
+      "sales_threshold": 100000,
+      "sales_comparison": "gte",
+      "transaction_threshold": null,
+      "transaction_comparison": null,
+      "logic": "sales_only",
+      "measurement_period": "current_or_prior_calendar_year",
+      "includable_sales": "taxable",
+      "marketplace_sales_counted": false,
+      "marketplace_note": "Sales made through a marketplace facilitator do not count toward the seller's own threshold.",
+      "notes": "Taxable sales of at least $100,000 in the preceding or current calendar year. Marketplace sales are excluded from the seller's threshold when the facilitator collects Oklahoma tax.",
+      "source_url": "https://oklahoma.gov/content/dam/ok/en/tax/documents/resources/rules-and-policies/letter-rulings/2026/LR-26-018.pdf",
+      "secondary_source": {
+        "name": "Sales Tax Institute, Economic Nexus State by State Chart (as of 2026-08-01)",
+        "url": "https://www.salestaxinstitute.com/resources/economic-nexus-state-guide"
+      },
+      "source_check": {
+        "fetched_on": "2026-11-14",
+        "threshold_found_on_page": true
+      },
+      "last_verified": "2026-11-14",
+      "status": "verified",
+      "open_questions": []
+    },
+    {
+      "code": "OR",
+      "name": "Oregon",
+      "has_sales_tax": false,
+      "notes": "No sales tax.",
+      "source_url": "https://www.oregon.gov/dor/",
+      "last_verified": "2026-11-14",
+      "status": "no_sales_tax"
+    },
+    {
+      "code": "PA",
+      "name": "Pennsylvania",
+      "has_sales_tax": true,
+      "sales_threshold": 100000,
+      "sales_comparison": "gt",
+      "transaction_threshold": null,
+      "transaction_comparison": null,
+      "logic": "sales_only",
+      "measurement_period": "prior_calendar_year",
+      "includable_sales": "gross",
+      "marketplace_sales_counted": false,
+      "marketplace_note": "Sales made through a marketplace facilitator do not count toward the seller's own threshold.",
+      "notes": "Measured by prior calendar year (the Department's current online-retailers page; Sales and Use Tax Bulletin 2019-01 instead said previous twelve months). Gross sales, taxable and nontaxable. A marketplace seller counts only direct sales and sales through a facilitator that does not collect tax.",
+      "source_url": "https://www.pa.gov/agencies/revenue/resources/tax-types-and-information/sales-use-and-hotel-occupancy-tax/online-retailers",
+      "secondary_source": {
+        "name": "Sales Tax Institute, Economic Nexus State by State Chart (as of 2026-08-01)",
+        "url": "https://www.salestaxinstitute.com/resources/economic-nexus-state-guide"
+      },
+      "source_check": {
+        "fetched_on": "2026-11-16",
+        "threshold_found_on_page": true
+      },
+      "last_verified": "2026-11-16",
+      "status": "verified",
+      "open_questions": []
+    },
+    {
+      "code": "RI",
+      "name": "Rhode Island",
+      "has_sales_tax": true,
+      "sales_threshold": 100000,
+      "sales_comparison": "gte",
+      "transaction_threshold": 200,
+      "transaction_comparison": "gte",
+      "logic": "or",
+      "measurement_period": "prior_calendar_year",
+      "includable_sales": "gross",
+      "marketplace_sales_counted": true,
+      "marketplace_note": "Sales made through a marketplace facilitator count toward this state's threshold.",
+      "notes": "",
+      "source_url": "https://tax.ri.gov/tax-sections/sales-excise-taxes/remote-sellers",
+      "secondary_source": {
+        "name": "Sales Tax Institute, Economic Nexus State by State Chart (as of 2026-08-01)",
+        "url": "https://www.salestaxinstitute.com/resources/economic-nexus-state-guide"
+      },
+      "source_check": {
+        "fetched_on": "2026-11-14",
+        "threshold_found_on_page": true
+      },
+      "last_verified": "2026-11-14",
+      "status": "verified",
+      "open_questions": []
+    },
+    {
+      "code": "SC",
+      "name": "South Carolina",
+      "has_sales_tax": true,
+      "sales_threshold": 100000,
+      "sales_comparison": "gt",
+      "transaction_threshold": null,
+      "transaction_comparison": null,
+      "logic": "sales_only",
+      "measurement_period": "current_or_prior_calendar_year",
+      "includable_sales": "gross",
+      "marketplace_sales_counted": true,
+      "marketplace_note": "Sales made through a marketplace facilitator count toward this state's threshold.",
+      "notes": "",
+      "source_url": "https://dor.sc.gov/tax/sales/remote-sellers",
+      "secondary_source": {
+        "name": "Sales Tax Institute, Economic Nexus State by State Chart (as of 2026-08-01)",
+        "url": "https://www.salestaxinstitute.com/resources/economic-nexus-state-guide"
+      },
+      "source_check": {
+        "fetched_on": "2026-11-14",
+        "threshold_found_on_page": true
+      },
+      "last_verified": "2026-11-14",
+      "status": "verified",
+      "open_questions": []
+    },
+    {
+      "code": "SD",
+      "name": "South Dakota",
+      "has_sales_tax": true,
+      "sales_threshold": 100000,
+      "sales_comparison": "gt",
+      "transaction_threshold": null,
+      "transaction_comparison": null,
+      "logic": "sales_only",
+      "measurement_period": "current_or_prior_calendar_year",
+      "includable_sales": "gross",
+      "marketplace_sales_counted": true,
+      "marketplace_note": "Sales made through a marketplace facilitator count toward this state's threshold.",
+      "notes": "200-transaction test removed effective 2023-07-01. South Dakota is the Wayfair state.",
+      "source_url": "https://dor.sd.gov/businesses/taxes/sales-use-tax/",
+      "secondary_source": {
+        "name": "Sales Tax Institute, Economic Nexus State by State Chart (as of 2026-08-01)",
+        "url": "https://www.salestaxinstitute.com/resources/economic-nexus-state-guide"
+      },
+      "source_check": {
+        "fetched_on": "2026-11-14",
+        "threshold_found_on_page": true
+      },
+      "last_verified": "2026-11-14",
+      "status": "verified",
+      "open_questions": []
+    },
+    {
+      "code": "TN",
+      "name": "Tennessee",
+      "has_sales_tax": true,
+      "sales_threshold": 100000,
+      "sales_comparison": "gte",
+      "transaction_threshold": null,
+      "transaction_comparison": null,
+      "logic": "sales_only",
+      "measurement_period": "trailing_12_months",
+      "includable_sales": "retail",
+      "marketplace_sales_counted": false,
+      "marketplace_note": "Sales made through a marketplace facilitator do not count toward the seller's own threshold.",
+      "notes": "The $100,000 threshold includes all retail sales, including exempt sales, but not sales for resale, in the previous 12 months. An out-of-state seller need not register if all taxable sales go through a collecting marketplace facilitator. The Department's current page states '$100,000 or more'; Notice 20-14 used 'exceeded $100,000'.",
+      "source_url": "https://www.tn.gov/revenue/taxes/sales-and-use-tax/out-of-state-dealers-marketplace-facilitators.html",
+      "secondary_source": {
+        "name": "Sales Tax Institute, Economic Nexus State by State Chart (as of 2026-08-01)",
+        "url": "https://www.salestaxinstitute.com/resources/economic-nexus-state-guide"
+      },
+      "source_check": {
+        "fetched_on": "2026-11-16",
+        "threshold_found_on_page": true
+      },
+      "last_verified": "2026-11-16",
+      "status": "verified",
+      "open_questions": []
+    },
+    {
+      "code": "TX",
+      "name": "Texas",
+      "has_sales_tax": true,
+      "sales_threshold": 500000,
+      "sales_comparison": "gte",
+      "transaction_threshold": null,
+      "transaction_comparison": null,
+      "logic": "sales_only",
+      "measurement_period": "prior_12_full_calendar_months",
+      "includable_sales": "gross",
+      "marketplace_sales_counted": true,
+      "marketplace_note": "Sales made through a marketplace facilitator count toward this state's threshold.",
+      "notes": "The test uses total Texas revenue, which includes taxable, nontaxable, exempt and marketplace sales.",
+      "source_url": "https://comptroller.texas.gov/taxes/sales/remote-sellers.php",
+      "secondary_source": {
+        "name": "Sales Tax Institute, Economic Nexus State by State Chart (as of 2026-08-01)",
+        "url": "https://www.salestaxinstitute.com/resources/economic-nexus-state-guide"
+      },
+      "source_check": {
+        "fetched_on": "2026-11-14",
+        "threshold_found_on_page": true
+      },
+      "last_verified": "2026-11-14",
+      "status": "verified",
+      "open_questions": []
+    },
+    {
+      "code": "UT",
+      "name": "Utah",
+      "has_sales_tax": true,
+      "sales_threshold": 100000,
+      "sales_comparison": "gt",
+      "transaction_threshold": null,
+      "transaction_comparison": null,
+      "logic": "sales_only",
+      "measurement_period": "current_or_prior_calendar_year",
+      "includable_sales": "gross",
+      "marketplace_sales_counted": false,
+      "marketplace_note": "Sales made through a marketplace facilitator do not count toward the seller's own threshold.",
+      "notes": "200-transaction test removed effective 2025-07-01.",
+      "source_url": "https://tax.utah.gov/sales/remote-sellers",
+      "secondary_source": {
+        "name": "Sales Tax Institute, Economic Nexus State by State Chart (as of 2026-08-01)",
+        "url": "https://www.salestaxinstitute.com/resources/economic-nexus-state-guide"
+      },
+      "source_check": {
+        "fetched_on": "2026-11-14",
+        "threshold_found_on_page": true
+      },
+      "last_verified": "2026-11-14",
+      "status": "verified",
+      "open_questions": []
+    },
+    {
+      "code": "VT",
+      "name": "Vermont",
+      "has_sales_tax": true,
+      "sales_threshold": 100000,
+      "sales_comparison": "gte",
+      "transaction_threshold": 200,
+      "transaction_comparison": "gte",
+      "logic": "or",
+      "measurement_period": "prior_4_completed_quarters",
+      "includable_sales": "gross",
+      "marketplace_sales_counted": true,
+      "marketplace_note": "Sales made through a marketplace facilitator count toward this state's threshold.",
+      "notes": "",
+      "source_url": "https://tax.vermont.gov/business-and-corp/sales-and-use-tax/wayfair/faqs",
+      "secondary_source": {
+        "name": "Sales Tax Institute, Economic Nexus State by State Chart (as of 2026-08-01)",
+        "url": "https://www.salestaxinstitute.com/resources/economic-nexus-state-guide"
+      },
+      "source_check": {
+        "fetched_on": "2026-11-14",
+        "threshold_found_on_page": true
+      },
+      "last_verified": "2026-11-14",
+      "status": "verified",
+      "open_questions": []
+    },
+    {
+      "code": "VA",
+      "name": "Virginia",
+      "has_sales_tax": true,
+      "sales_threshold": 100000,
+      "sales_comparison": "gt",
+      "transaction_threshold": 200,
+      "transaction_comparison": "gte",
+      "logic": "or",
+      "measurement_period": "current_or_prior_calendar_year",
+      "includable_sales": "retail",
+      "marketplace_sales_counted": false,
+      "marketplace_note": "Sales made through a marketplace facilitator do not count toward the seller's own threshold.",
+      "notes": "",
+      "source_url": "https://www.tax.virginia.gov/retail-sales-and-use-tax",
+      "secondary_source": {
+        "name": "Sales Tax Institute, Economic Nexus State by State Chart (as of 2026-08-01)",
+        "url": "https://www.salestaxinstitute.com/resources/economic-nexus-state-guide"
+      },
+      "source_check": {
+        "fetched_on": "2026-11-14",
+        "threshold_found_on_page": true
+      },
+      "last_verified": "2026-11-14",
+      "status": "verified",
+      "open_questions": []
+    },
+    {
+      "code": "WA",
+      "name": "Washington",
+      "has_sales_tax": true,
+      "sales_threshold": 100000,
+      "sales_comparison": "gt",
+      "transaction_threshold": null,
+      "transaction_comparison": null,
+      "logic": "sales_only",
+      "measurement_period": "current_or_prior_calendar_year",
+      "includable_sales": "gross",
+      "marketplace_sales_counted": true,
+      "marketplace_note": "Sales made through a marketplace facilitator count toward this state's threshold.",
+      "notes": "Washington counts all gross receipts sourced to Washington, not only retail sales.",
+      "source_url": "https://dor.wa.gov/taxes-rates/retail-sales-tax/marketplace-fairness-leveling-playing-field/remote-sellers",
+      "secondary_source": {
+        "name": "Sales Tax Institute, Economic Nexus State by State Chart (as of 2026-08-01)",
+        "url": "https://www.salestaxinstitute.com/resources/economic-nexus-state-guide"
+      },
+      "source_check": {
+        "fetched_on": "2026-11-14",
+        "threshold_found_on_page": true
+      },
+      "last_verified": "2026-11-14",
+      "status": "verified",
+      "open_questions": []
+    },
+    {
+      "code": "WV",
+      "name": "West Virginia",
+      "has_sales_tax": true,
+      "sales_threshold": 100000,
+      "sales_comparison": "gt",
+      "transaction_threshold": 200,
+      "transaction_comparison": "gte",
+      "logic": "or",
+      "measurement_period": "current_or_prior_calendar_year",
+      "includable_sales": "gross",
+      "marketplace_sales_counted": true,
+      "marketplace_note": "Sales made through a marketplace facilitator count toward this state's threshold.",
+      "notes": "",
+      "source_url": "https://tax.wv.gov/Documents/AdministrativeNotices/2018/AdministrativeNotice.2018-18.pdf",
+      "secondary_source": {
+        "name": "Sales Tax Institute, Economic Nexus State by State Chart (as of 2026-08-01)",
+        "url": "https://www.salestaxinstitute.com/resources/economic-nexus-state-guide"
+      },
+      "source_check": {
+        "fetched_on": "2026-11-14",
+        "threshold_found_on_page": true
+      },
+      "last_verified": "2026-11-14",
+      "status": "verified",
+      "open_questions": []
+    },
+    {
+      "code": "WI",
+      "name": "Wisconsin",
+      "has_sales_tax": true,
+      "sales_threshold": 100000,
+      "sales_comparison": "gt",
+      "transaction_threshold": null,
+      "transaction_comparison": null,
+      "logic": "sales_only",
+      "measurement_period": "current_or_prior_calendar_year",
+      "includable_sales": "gross",
+      "marketplace_sales_counted": true,
+      "marketplace_note": "Sales made through a marketplace facilitator count toward this state's threshold.",
+      "notes": "200-transaction test removed effective 2021-02-20. A seller whose only Wisconsin sales go through a collecting marketplace need not register.",
+      "source_url": "https://www.revenue.wi.gov/Pages/Businesses/remote-sellers.aspx",
+      "secondary_source": {
+        "name": "Sales Tax Institute, Economic Nexus State by State Chart (as of 2026-08-01)",
+        "url": "https://www.salestaxinstitute.com/resources/economic-nexus-state-guide"
+      },
+      "source_check": {
+        "fetched_on": "2026-11-14",
+        "threshold_found_on_page": true
+      },
+      "last_verified": "2026-11-14",
+      "status": "verified",
+      "open_questions": []
+    },
+    {
+      "code": "WY",
+      "name": "Wyoming",
+      "has_sales_tax": true,
+      "sales_threshold": 100000,
+      "sales_comparison": "gt",
+      "transaction_threshold": null,
+      "transaction_comparison": null,
+      "logic": "sales_only",
+      "measurement_period": "current_or_prior_calendar_year",
+      "includable_sales": "gross",
+      "marketplace_sales_counted": false,
+      "marketplace_note": "Sales made through a marketplace facilitator do not count toward the seller's own threshold.",
+      "notes": "200-transaction test repealed effective 2024-07-01 by HB 0197. The remaining test is gross revenue from deliveries into Wyoming exceeding $100,000 in the current or immediately preceding calendar year.",
+      "source_url": "https://wyoleg.gov/2024/Enroll/HB0197.pdf",
+      "secondary_source": {
+        "name": "Sales Tax Institute, Economic Nexus State by State Chart (as of 2026-08-01)",
+        "url": "https://www.salestaxinstitute.com/resources/economic-nexus-state-guide"
+      },
+      "source_check": {
+        "fetched_on": "2026-11-14",
+        "threshold_found_on_page": true
+      },
+      "last_verified": "2026-11-14",
+      "status": "verified",
+      "open_questions": []
+    }
+  ]
+}

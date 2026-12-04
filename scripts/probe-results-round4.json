@@ -1,0 +1,64 @@
+{
+ "WA": [
+  {
+   "url": "https://dor.wa.gov/taxes-rates/retail-sales-tax/marketplace-fairness-leveling-playing-field/remote-sellers",
+   "final_url": "https://dor.wa.gov/taxes-rates/retail-sales-tax/marketplace-fairness-leveling-playing-field/remote-sellers",
+   "status": 200,
+   "amount_found": true,
+   "has_economic_nexus_words": true
+  }
+ ],
+ "PA": [
+  {
+   "url": "https://www.pa.gov/agencies/revenue/resources/tax-types-and-information/sales-use-and-hotel-occupancy-tax/online-retailers",
+   "final_url": "https://www.pa.gov/agencies/revenue/resources/tax-types-and-information/sales-use-and-hotel-occupancy-tax/online-retailers",
+   "status": 200,
+   "amount_found": true,
+   "has_economic_nexus_words": true
+  }
+ ],
+ "OH": [
+  {
+   "url": "https://tax.ohio.gov/help-center/faqs/sales-and-use-tax-substantial-nexus-and-marketplace-facilitator/",
+   "status": 404,
+   "amount_found": false,
+   "has_economic_nexus_words": false
+  }
+ ],
+ "MN": [
+  {
+   "url": "https://www.revenue.state.mn.us/sales-tax-faqs-remote-sellers",
+   "final_url": "https://www.revenue.state.mn.us/sales-tax-faqs-remote-sellers",
+   "status": 200,
+   "amount_found": true,
+   "has_economic_nexus_words": true
+  }
+ ],
+ "MO": [
+  {
+   "url": "https://dor.mo.gov/faq/taxation/business/remote-seller-and-marketplace-facilitator.html",
+   "final_url": "https://dor.mo.gov/faq/taxation/business/remote-seller-and-marketplace-facilitator.html",
+   "status": 200,
+   "amount_found": true,
+   "has_economic_nexus_words": true
+  }
+ ],
+ "MD": [
+  {
+   "url": "https://www.marylandcomptroller.gov/legal-library/sut-ta-sep-01-2018.html",
+   "final_url": "https://www.marylandcomptroller.gov/legal-library/sut-ta-sep-01-2018.html",
+   "status": 200,
+   "amount_found": true,
+   "has_economic_nexus_words": true
+  }
+ ],
+ "WI": [
+  {
+   "url": "https://www.revenue.wi.gov/Pages/Businesses/remote-sellers.aspx",
+   "final_url": "https://www.revenue.wi.gov/Pages/Businesses/remote-sellers.aspx",
+   "status": 200,
+   "amount_found": true,
+   "has_economic_nexus_words": true
+  }
+ ]
+}

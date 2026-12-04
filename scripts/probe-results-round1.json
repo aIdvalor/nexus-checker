@@ -1,0 +1,620 @@
+{
+ "AL": [
+  {
+   "url": "https://www.revenue.alabama.gov/sales-use/remote-sellers/",
+   "status": 404,
+   "amount_found": false,
+   "has_economic_nexus_words": false
+  },
+  {
+   "url": "https://www.revenue.alabama.gov/sales-use/simplified-sellers-use-tax-ssut/",
+   "final_url": "https://www.revenue.alabama.gov/sales-use/simplified-sellers-use-tax-ssut/",
+   "status": 200,
+   "amount_found": true,
+   "has_economic_nexus_words": true
+  }
+ ],
+ "AK": [
+  {
+   "url": "https://arsstc.org/",
+   "final_url": "https://arsstc.org/",
+   "status": 200,
+   "amount_found": false,
+   "has_economic_nexus_words": true
+  },
+  {
+   "url": "https://arsstc.org/remote-sellers/",
+   "status": 404,
+   "amount_found": false,
+   "has_economic_nexus_words": false
+  }
+ ],
+ "AZ": [
+  {
+   "url": "https://azdor.gov/transaction-privilege-tax/remote-sellers",
+   "status": 404,
+   "amount_found": false,
+   "has_economic_nexus_words": false
+  },
+  {
+   "url": "https://azdor.gov/business/transaction-privilege-tax/remote-sellers",
+   "status": 404,
+   "amount_found": false,
+   "has_economic_nexus_words": false
+  }
+ ],
+ "AR": [
+  {
+   "url": "https://www.dfa.arkansas.gov/excise-tax/sales-and-use-tax/remote-sellers/",
+   "final_url": "https://www.dfa.arkansas.gov/office/taxes/excise-tax-administration/sales-use-tax/remote-sellers/",
+   "status": 200,
+   "amount_found": true,
+   "has_economic_nexus_words": true
+  }
+ ],
+ "CA": [
+  {
+   "url": "https://www.cdtfa.ca.gov/industry/wayfair.htm",
+   "final_url": "https://cdtfa.ca.gov/industry/wayfair/",
+   "status": 200,
+   "amount_found": true,
+   "has_economic_nexus_words": true
+  }
+ ],
+ "CO": [
+  {
+   "url": "https://tax.colorado.gov/remote-sellers",
+   "status": 403,
+   "amount_found": false,
+   "has_economic_nexus_words": false
+  },
+  {
+   "url": "https://tax.colorado.gov/remote-sellers-and-retailers",
+   "status": 403,
+   "amount_found": false,
+   "has_economic_nexus_words": false
+  }
+ ],
+ "CT": [
+  {
+   "url": "https://portal.ct.gov/drs/sales-tax/remote-sellers",
+   "final_url": "https://portal.ct.gov/en/404error/?item=%2fdrs%2fsales-tax%2fremote-sellers&user=extranet%5cAnonymous&site=website",
+   "status": 200,
+   "amount_found": false,
+   "has_economic_nexus_words": false
+  },
+  {
+   "url": "https://portal.ct.gov/DRS/Sales-Tax/Remote-Sellers",
+   "final_url": "https://portal.ct.gov/en/404error/?item=%2fdrs%2fsales-tax%2fremote-sellers&user=extranet%5cAnonymous&site=website",
+   "status": 200,
+   "amount_found": false,
+   "has_economic_nexus_words": false
+  }
+ ],
+ "DC": [
+  {
+   "url": "https://otr.cfo.dc.gov/page/remote-sellers",
+   "status": 404,
+   "amount_found": false,
+   "has_economic_nexus_words": false
+  },
+  {
+   "url": "https://otr.cfo.dc.gov/release/otr-tax-notice-2018-12-remote-sellers",
+   "status": 404,
+   "amount_found": false,
+   "has_economic_nexus_words": false
+  }
+ ],
+ "FL": [
+  {
+   "url": "https://floridarevenue.com/taxes/taxesfees/Pages/remote_sellers.aspx",
+   "status": 404,
+   "amount_found": false,
+   "has_economic_nexus_words": false
+  }
+ ],
+ "GA": [
+  {
+   "url": "https://dor.georgia.gov/remote-sellers",
+   "status": 404,
+   "amount_found": false,
+   "has_economic_nexus_words": false
+  },
+  {
+   "url": "https://dor.georgia.gov/taxes/sales-use-tax/remote-sellers",
+   "status": 404,
+   "amount_found": false,
+   "has_economic_nexus_words": false
+  }
+ ],
+ "HI": [
+  {
+   "url": "https://tax.hawaii.gov/geninfo/remote-sellers/",
+   "status": 404,
+   "amount_found": false,
+   "has_economic_nexus_words": false
+  },
+  {
+   "url": "https://tax.hawaii.gov/eservices/remote-sellers/",
+   "status": 404,
+   "amount_found": false,
+   "has_economic_nexus_words": false
+  }
+ ],
+ "ID": [
+  {
+   "url": "https://tax.idaho.gov/taxes/sales-use/remote-sellers/",
+   "status": 404,
+   "amount_found": false,
+   "has_economic_nexus_words": false
+  },
+  {
+   "url": "https://tax.idaho.gov/taxes/sales-use/online-guide/?c=remote-sellers",
+   "final_url": "https://tax.idaho.gov/taxes/sales-use/online-guide/?c=remote-sellers",
+   "status": 200,
+   "amount_found": false,
+   "has_economic_nexus_words": false
+  }
+ ],
+ "IL": [
+  {
+   "url": "https://tax.illinois.gov/research/news/remote-retailers.html",
+   "status": 404,
+   "amount_found": false,
+   "has_economic_nexus_words": false
+  },
+  {
+   "url": "https://tax.illinois.gov/businesses/taxinformation/sales/remoteretailers.html",
+   "status": 404,
+   "amount_found": false,
+   "has_economic_nexus_words": false
+  }
+ ],
+ "IN": [
+  {
+   "url": "https://www.in.gov/dor/business-tax/sales-tax/remote-sellers/",
+   "status": 500,
+   "amount_found": false,
+   "has_economic_nexus_words": false
+  },
+  {
+   "url": "https://www.in.gov/dor/business-tax/remote-sellers/",
+   "status": 500,
+   "amount_found": false,
+   "has_economic_nexus_words": false
+  }
+ ],
+ "IA": [
+  {
+   "url": "https://revenue.iowa.gov/taxes/tax-guidance/sales-use-excise-tax/remote-sellers",
+   "status": 404,
+   "amount_found": false,
+   "has_economic_nexus_words": false
+  },
+  {
+   "url": "https://tax.iowa.gov/remote-sellers",
+   "final_url": "https://revenue.iowa.gov/taxes/tax-guidance/sales-use-excise-tax/remote-sellers-marketplace-facilitators",
+   "status": 200,
+   "amount_found": true,
+   "has_economic_nexus_words": true
+  }
+ ],
+ "KS": [
+  {
+   "url": "https://www.ksrevenue.gov/remotesellers.html",
+   "final_url": "https://www.ksrevenue.gov/404.html",
+   "status": 200,
+   "amount_found": false,
+   "has_economic_nexus_words": false
+  },
+  {
+   "url": "https://www.ksrevenue.gov/bustaxtypessales.html",
+   "final_url": "https://www.ksrevenue.gov/bustaxtypessales.html",
+   "status": 200,
+   "amount_found": false,
+   "has_economic_nexus_words": true
+  }
+ ],
+ "KY": [
+  {
+   "url": "https://revenue.ky.gov/Business/Sales-Use-Tax/Pages/Remote-Sellers.aspx",
+   "status": 404,
+   "amount_found": false,
+   "has_economic_nexus_words": false
+  }
+ ],
+ "LA": [
+  {
+   "url": "https://revenue.louisiana.gov/remote-sellers",
+   "status": 404,
+   "amount_found": false,
+   "has_economic_nexus_words": false
+  },
+  {
+   "url": "https://remotesellers.louisiana.gov/",
+   "final_url": "https://remotesellers.louisiana.gov/",
+   "status": 200,
+   "amount_found": false,
+   "has_economic_nexus_words": true
+  }
+ ],
+ "ME": [
+  {
+   "url": "https://www.maine.gov/revenue/taxes/sales-use-service-provider-tax/remote-sellers",
+   "status": 403,
+   "amount_found": false,
+   "has_economic_nexus_words": false
+  },
+  {
+   "url": "https://www.maine.gov/revenue/taxes/sales-use-service-provider-tax/remote-sellers-and-marketplace-facilitators",
+   "status": 403,
+   "amount_found": false,
+   "has_economic_nexus_words": false
+  }
+ ],
+ "MD": [
+  {
+   "url": "https://www.marylandtaxes.gov/business/sales-use/remote-sellers.php",
+   "status": 404,
+   "amount_found": false,
+   "has_economic_nexus_words": false
+  },
+  {
+   "url": "https://www.marylandcomptroller.gov/business/sales-and-use-tax/remote-sellers.html",
+   "status": 404,
+   "amount_found": false,
+   "has_economic_nexus_words": false
+  }
+ ],
+ "MA": [
+  {
+   "url": "https://www.mass.gov/info-details/massachusetts-remote-vendor-guide",
+   "status": 404,
+   "amount_found": false,
+   "has_economic_nexus_words": false
+  },
+  {
+   "url": "https://www.mass.gov/regulations/830-CMR-641021-vendors-making-sales-of-tangible-personal-property-from-a-remote-location",
+   "status": 404,
+   "amount_found": false,
+   "has_economic_nexus_words": false
+  }
+ ],
+ "MI": [
+  {
+   "url": "https://www.michigan.gov/taxes/business-taxes/sales-use-tax/remote-sellers",
+   "status": 403,
+   "amount_found": false,
+   "has_economic_nexus_words": false
+  },
+  {
+   "url": "https://www.michigan.gov/taxes/business-taxes/sales-use-tax/information-for-remote-sellers",
+   "status": 403,
+   "amount_found": false,
+   "has_economic_nexus_words": false
+  }
+ ],
+ "MN": [
+  {
+   "url": "https://www.revenue.state.mn.us/remote-sellers",
+   "status": 404,
+   "amount_found": false,
+   "has_economic_nexus_words": false
+  },
+  {
+   "url": "https://www.revenue.state.mn.us/remote-sellers-and-marketplace-sales",
+   "status": 404,
+   "amount_found": false,
+   "has_economic_nexus_words": false
+  }
+ ],
+ "MS": [
+  {
+   "url": "https://www.dor.ms.gov/business/remote-sellers",
+   "status": 404,
+   "amount_found": false,
+   "has_economic_nexus_words": false
+  },
+  {
+   "url": "https://www.dor.ms.gov/sales-use-tax/remote-sellers",
+   "status": 404,
+   "amount_found": false,
+   "has_economic_nexus_words": false
+  }
+ ],
+ "MO": [
+  {
+   "url": "https://dor.mo.gov/taxation/business/tax-types/sales-use/remote-sellers.html",
+   "status": 404,
+   "amount_found": false,
+   "has_economic_nexus_words": false
+  },
+  {
+   "url": "https://dor.mo.gov/faq/taxation/business/remote-sellers.html",
+   "status": 404,
+   "amount_found": false,
+   "has_economic_nexus_words": false
+  }
+ ],
+ "NE": [
+  {
+   "url": "https://revenue.nebraska.gov/businesses/remote-sellers",
+   "status": 404,
+   "amount_found": false,
+   "has_economic_nexus_words": false
+  },
+  {
+   "url": "https://revenue.nebraska.gov/businesses/sales-and-use-tax/remote-sellers",
+   "status": 404,
+   "amount_found": false,
+   "has_economic_nexus_words": false
+  }
+ ],
+ "NV": [
+  {
+   "url": "https://tax.nv.gov/remote-sellers/",
+   "final_url": "https://tax.nv.gov/faqs/marketplace-facilitator-seller-faqs/remote-sellers-wayfair-decision/",
+   "status": 200,
+   "amount_found": true,
+   "has_economic_nexus_words": true
+  }
+ ],
+ "NJ": [
+  {
+   "url": "https://www.nj.gov/treasury/taxation/remotesellers.shtml",
+   "final_url": "https://www.nj.gov/treasury/taxation/remotesellers.shtml",
+   "status": 200,
+   "amount_found": true,
+   "has_economic_nexus_words": true
+  }
+ ],
+ "NM": [
+  {
+   "url": "https://www.tax.newmexico.gov/businesses/remote-sellers/",
+   "status": 404,
+   "amount_found": false,
+   "has_economic_nexus_words": false
+  },
+  {
+   "url": "https://www.tax.newmexico.gov/businesses/out-of-state-sellers/",
+   "status": 404,
+   "amount_found": false,
+   "has_economic_nexus_words": false
+  }
+ ],
+ "NY": [
+  {
+   "url": "https://www.tax.ny.gov/bus/st/register.htm",
+   "final_url": "https://www.tax.ny.gov/bus/st/register.htm",
+   "status": 200,
+   "amount_found": false,
+   "has_economic_nexus_words": false
+  },
+  {
+   "url": "https://www.tax.ny.gov/pdf/notices/n19/n19-2.pdf",
+   "status": 404,
+   "amount_found": false,
+   "has_economic_nexus_words": false
+  }
+ ],
+ "NC": [
+  {
+   "url": "https://www.ncdor.gov/taxes-forms/sales-and-use-tax/remote-sales",
+   "final_url": "https://www.ncdor.gov/taxes-forms/sales-and-use-tax/other-sales-and-use-tax-resources/remote-sales",
+   "status": 200,
+   "amount_found": true,
+   "has_economic_nexus_words": true
+  }
+ ],
+ "ND": [
+  {
+   "url": "https://www.tax.nd.gov/business/sales-and-use-tax/remote-sellers",
+   "status": 404,
+   "amount_found": false,
+   "has_economic_nexus_words": false
+  },
+  {
+   "url": "https://www.tax.nd.gov/remote-sellers",
+   "status": 404,
+   "amount_found": false,
+   "has_economic_nexus_words": false
+  }
+ ],
+ "OH": [
+  {
+   "url": "https://tax.ohio.gov/business/ohio-business-taxes/sales-and-use/remote-sellers",
+   "status": 404,
+   "amount_found": false,
+   "has_economic_nexus_words": false
+  },
+  {
+   "url": "https://tax.ohio.gov/sales_and_use/information_releases/st201901",
+   "status": 404,
+   "amount_found": false,
+   "has_economic_nexus_words": false
+  }
+ ],
+ "OK": [
+  {
+   "url": "https://oklahoma.gov/tax/businesses/remote-sellers.html",
+   "status": 404,
+   "amount_found": false,
+   "has_economic_nexus_words": false
+  },
+  {
+   "url": "https://oklahoma.gov/tax/businesses/sales-use/remote-sellers.html",
+   "status": 404,
+   "amount_found": false,
+   "has_economic_nexus_words": false
+  }
+ ],
+ "PA": [
+  {
+   "url": "https://www.pa.gov/agencies/revenue/resources/tax-types-and-information/sales-use-and-hotel-occupancy-tax/remote-sellers",
+   "status": 404,
+   "amount_found": false,
+   "has_economic_nexus_words": false
+  },
+  {
+   "url": "https://www.revenue.pa.gov/GeneralTaxInformation/Tax%20Types%20and%20Information/SUT/Pages/Remote-Sellers.aspx",
+   "final_url": "https://www.pa.gov/agencies/revenue",
+   "status": 200,
+   "amount_found": false,
+   "has_economic_nexus_words": false
+  }
+ ],
+ "RI": [
+  {
+   "url": "https://tax.ri.gov/tax-sections/sales-excise-taxes/remote-sellers",
+   "final_url": "https://tax.ri.gov/tax-sections/sales-excise-taxes/remote-sellers",
+   "status": 200,
+   "amount_found": true,
+   "has_economic_nexus_words": true
+  }
+ ],
+ "SC": [
+  {
+   "url": "https://dor.sc.gov/remote-sellers",
+   "status": 404,
+   "amount_found": false,
+   "has_economic_nexus_words": false
+  },
+  {
+   "url": "https://dor.sc.gov/tax/sales/remote-sellers",
+   "final_url": "https://dor.sc.gov/sales-use-tax-index/sales-tax/remote-sellers",
+   "status": 200,
+   "amount_found": true,
+   "has_economic_nexus_words": true
+  }
+ ],
+ "SD": [
+  {
+   "url": "https://dor.sd.gov/businesses/taxes/sales-use-tax/remote-sellers/",
+   "status": 404,
+   "amount_found": false,
+   "has_economic_nexus_words": false
+  },
+  {
+   "url": "https://dor.sd.gov/businesses/taxes/sales-use-tax/remote-sellers-marketplace-providers/",
+   "status": 404,
+   "amount_found": false,
+   "has_economic_nexus_words": false
+  }
+ ],
+ "TN": [
+  {
+   "url": "https://www.tn.gov/revenue/taxes/sales-and-use-tax/remote-sellers.html",
+   "status": 403,
+   "amount_found": false,
+   "has_economic_nexus_words": false
+  },
+  {
+   "url": "https://www.tn.gov/revenue/taxes/sales-and-use-tax/out-of-state-dealers.html",
+   "status": "error:URLError",
+   "amount_found": false,
+   "has_economic_nexus_words": false
+  }
+ ],
+ "TX": [
+  {
+   "url": "https://comptroller.texas.gov/taxes/sales/remote-sellers.php",
+   "final_url": "https://comptroller.texas.gov/taxes/sales/remote-sellers.php",
+   "status": 200,
+   "amount_found": true,
+   "has_economic_nexus_words": true
+  }
+ ],
+ "UT": [
+  {
+   "url": "https://tax.utah.gov/sales/remote-sellers",
+   "final_url": "https://tax.utah.gov/business/sales-tax/other-sales-tax/out-of-state-remote-sellers/",
+   "status": 200,
+   "amount_found": true,
+   "has_economic_nexus_words": true
+  }
+ ],
+ "VT": [
+  {
+   "url": "https://tax.vermont.gov/business/sales-and-use-tax/remote-sellers",
+   "status": 404,
+   "amount_found": false,
+   "has_economic_nexus_words": false
+  },
+  {
+   "url": "https://tax.vermont.gov/business/sales-and-use-tax/remote-sellers-and-marketplace-facilitators",
+   "status": 404,
+   "amount_found": false,
+   "has_economic_nexus_words": false
+  }
+ ],
+ "VA": [
+  {
+   "url": "https://www.tax.virginia.gov/remote-sellers",
+   "status": 404,
+   "amount_found": false,
+   "has_economic_nexus_words": false
+  },
+  {
+   "url": "https://www.tax.virginia.gov/remote-sellers-and-marketplace-facilitators",
+   "status": 404,
+   "amount_found": false,
+   "has_economic_nexus_words": false
+  }
+ ],
+ "WA": [
+  {
+   "url": "https://dor.wa.gov/taxes-rates/retail-sales-tax/remote-sellers",
+   "status": 404,
+   "amount_found": false,
+   "has_economic_nexus_words": false
+  },
+  {
+   "url": "https://dor.wa.gov/education/industry-guides/remote-sellers",
+   "status": 404,
+   "amount_found": false,
+   "has_economic_nexus_words": false
+  }
+ ],
+ "WV": [
+  {
+   "url": "https://tax.wv.gov/Business/SalesAndUseTax/RemoteSellers/Pages/RemoteSellers.aspx",
+   "status": 404,
+   "amount_found": false,
+   "has_economic_nexus_words": false
+  },
+  {
+   "url": "https://tax.wv.gov/Business/SalesAndUseTax/MarketplaceFacilitator/Pages/default.aspx",
+   "status": 404,
+   "amount_found": false,
+   "has_economic_nexus_words": false
+  }
+ ],
+ "WI": [
+  {
+   "url": "https://www.revenue.wi.gov/Pages/FAQS/ise-remotesellers.aspx",
+   "status": 404,
+   "amount_found": false,
+   "has_economic_nexus_words": false
+  },
+  {
+   "url": "https://www.revenue.wi.gov/Pages/FAQS/remotesellers.aspx",
+   "status": 404,
+   "amount_found": false,
+   "has_economic_nexus_words": false
+  }
+ ],
+ "WY": [
+  {
+   "url": "https://revenue.wyo.gov/excise-tax-division/remote-sellers",
+   "status": 404,
+   "amount_found": false,
+   "has_economic_nexus_words": false
+  },
+  {
+   "url": "https://revenue.wyo.gov/divisions/excise-tax/remote-sellers",
+   "status": 404,
+   "amount_found": false,
+   "has_economic_nexus_words": false
+  }
+ ]
+}
