@@ -1,12 +1,16 @@
 # Sales-tax nexus checker
 
+**As of 13 November 2026, the made-up Shopify demo shop is over the line in 2 of the 45 states and DC checked: Washington and Ohio. Not tax or legal advice.**
+
+![Replay of the made-up Shopify demo shop: 2026 orders add up month by month toward Washington's dollar line and Ohio's order-count line, ending over the line in both. Synthetic example; the page does not call a model.](assets/demo-replay.gif)
+
+**[Replay the demo](https://aidvalor.github.io/nexus-checker/#replay)** · **[Try your own case](https://aidvalor.github.io/nexus-checker/)** (your file stays in the browser; the page does not call a model)
+
 A free, no-signup tool for small online sellers. Drop in one or more Shopify or Etsy order exports and see, state by state, how close you are to each state's published **economic-nexus** line: the sales or order count above which a remote seller generally has to register and collect sales tax.
 
 **Not tax or legal advice.** It shows exposure against published thresholds and nothing else. It is not a filing product, does not calculate tax owed, and does not cover physical presence.
 
 **Your orders stay in your browser.** There is no server, no account and no model call. The page reads the file locally; the only network requests are for the page's own files.
-
-![Desktop view with the Shopify demo file loaded](docs/screenshots/desktop-shopify-sample.png)
 
 ## Why
 
