@@ -1,6 +1,12 @@
 # Sales-tax nexus checker
 
-**As of 13 November 2026, the made-up Shopify demo shop is over the line in 2 of the 45 states and DC checked: Washington and Ohio. Not tax or legal advice.**
+**The problem:** Nothing sobers up a fast-growing Shopify or Etsy store quite like an unexpected multi-state sales-tax letter. Once your orders into a state cross its line, you may owe sales tax there even if you've never set foot in the state—and most small sellers only find out after the bill has grown teeth.
+
+**The analogy:** It's a **dashboard fuel gauge for every state you ship to**—showing which states are safely green, which ones are creeping toward the line, and which ones you've already crossed, long before a tax notice lands in your mailbox.
+
+**What this is & why it's exciting:** Drop in your store's order file and see your whole U.S. map in seconds—right in your browser, with nothing uploaded.
+
+As of 13 November 2026, the made-up Shopify demo shop is over the line in 2 of the 45 states and DC checked: Washington and Ohio. Not tax or legal advice.
 
 ![Replay of the made-up Shopify demo shop: 2026 orders add up month by month toward Washington's dollar line and Ohio's order-count line, ending over the line in both. Synthetic example; the page does not call a model.](assets/demo-replay.gif)
 
