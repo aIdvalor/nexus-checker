@@ -58,3 +58,5 @@
 
 /* The a2 share disclosure stacks the summary, no-tax list and settings in one column taller than the viewport; sticky would pin the settings below the fold. */
 .rd-a2 .results-side { position: static; }
+
+.foot-privacy { flex-basis: 100%; margin: 0; }

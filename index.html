@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://us.i.posthog.com; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>See which states you’re close to the sales-tax line (Ledger)</title>
 <meta name="description" content="Free, no-signup check of your Shopify or Etsy order export against each US state's published economic-nexus threshold. Runs entirely in your browser. Not tax or legal advice.">
@@ -95,7 +95,7 @@
         <summary>Sources and limits</summary>
         <p id="source-line" class="source-line">As of Nov 13, 2026, applying each state's published rule on whether marketplace sales count toward the seller's own threshold. Thresholds are taken from each state's published page, checked 2026-11-14 to 2026-11-16.</p>
         <p class="notice notice-advice" role="note">This shows exposure against published economic-nexus thresholds only. It does not cover physical presence (inventory, staff, events), local or home-rule rules, or what you owe. Confirm with the state or a tax professional before you register or decide not to.</p>
-        <p class="notice notice-privacy" role="note">The file is read by your browser and never uploaded. There is no server, no account and no tracking on this page. The public demo never calls a model or any outside service.</p>
+        <p class="notice notice-privacy" role="note">The file is read by your browser and never uploaded. There is no server and no account. The public demo never calls a model. The page counts visits and clicks through PostHog, never your files or what's in them.</p>
       </details>
     <figure class="chart">
       <div class="chart-head">
@@ -223,6 +223,7 @@
 <footer class="wrap foot">
   <div class="foot-row">
     <p>Threshold data last checked <span id="foot-date"></span>. No order data leaves your browser.</p>
+    <p class="foot-privacy">This page counts visits and clicks through PostHog, never your files or what's in them. It stays off if your browser sends Do Not Track.</p>
     <nav aria-label="Footer"><a href="method.html">How it works</a></nav>
   </div>
 </footer>
@@ -236,7 +237,7 @@
   <div class="tip" role="tooltip" id="tip-test">Most states use a dollar line only. Some use a dollar line or a transaction count. Connecticut and New York require both.</div>
 </div>
 <noscript><p class="wrap">This checker needs JavaScript, which runs only in your browser. The result above is from a made-up Shopify demo shop.</p></noscript>
-<!-- analytics slot: the PostHog snippet and privacy note from main (analytics-posthog) go here when merged -->
+<script src="web/analytics.js" defer></script>
 <script src="web/demo-kit.js"></script>
 <script src="web/tips.js"></script>
 <script type="module" src="web/redesign-a.js"></script>

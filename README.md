@@ -16,7 +16,7 @@ A free, no-signup tool for small online sellers. Drop in one or more Shopify or 
 
 **Not tax or legal advice.** It shows exposure against published thresholds and nothing else. It is not a filing product, does not calculate tax owed, and does not cover physical presence.
 
-**Your orders stay in your browser.** There is no server, no account and no model call. The page reads the file locally; the only network requests are for the page's own files.
+**Your orders stay in your browser.** There is no server, no account and no model call. The page reads the file locally. Besides the page's own files, it sends only anonymous visit-and-click counts to PostHog, never your files or what's in them.
 
 ## Why
 

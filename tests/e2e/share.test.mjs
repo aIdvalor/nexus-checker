@@ -27,6 +27,10 @@ async function axe(p, label) {
 
 async function session(opts, name, fn) {
   const ctx = await b.newContext({ deviceScaleFactor: 2, ...opts });
+  // PostHog visit counter (analytics-posthog) is on for real visitors; run this guard with Do Not Track on,
+  // which switches the counter off, so it still proves the page itself makes 0 non-local requests.
+  // tests/e2e/analytics.test.mjs checks the counter's payloads separately.
+  await ctx.addInitScript(() => Object.defineProperty(navigator, "doNotTrack", { get: () => "1" }));
   await ctx.grantPermissions(["clipboard-read", "clipboard-write"], { origin }).catch(() => {});
   await ctx.route("**/*", route => {
     const u = route.request().url();
