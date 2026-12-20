@@ -44,8 +44,8 @@ async function everything(page, name) {
   ok(/The black mark is each state's line/.test(await page.textContent("#chart-cap")) && /Ohio counts orders, not dollars/.test(await page.textContent("#chart-cap")), `${name}: chart note`);
   ok((await page.locator("#tally").count()) === 0, `${name}: tally chips removed`);
   ok((await page.textContent("#count-line")).trim() === "45 states and DC checked.", `${name}: jurisdiction count`);
-  ok(/Choose your Shopify or Etsy export/.test(await page.textContent("#own-cta")), `${name}: own-file CTA under the answer`);
-  ok(/stays on this device/i.test(await page.textContent("#own-cta")), `${name}: stays-on-device is a supporting line, not a second CTA`);
+  ok(/(?:Choose|Check) your Shopify or Etsy export/.test(await page.textContent("#own-cta")), `${name}: own-file CTA under the answer`);
+  ok(/stays on this device|Read in your browser\. No account, nothing uploaded/i.test((await page.textContent("#own-cta")) + " " + (await page.textContent("#drop .privacy"))), `${name}: stays-on-device is a supporting line, not a second CTA`);
   ok(await page.isVisible("#own-choose"), `${name}: Choose CSV control on first screen`);
   ok(await page.isVisible("#demo-flag") && /Demo data/i.test(await page.textContent("#demo-flag")), `${name}: Demo data label`);
   ok(/Not tax or legal advice/.test((await page.textContent(".trust-inline") || "")), `${name}: Not tax or legal advice next to the headline`);
@@ -76,14 +76,23 @@ async function everything(page, name) {
   const txBar = await page.locator("#bars .bar-row", { hasText: "Texas" }).textContent();
   ok(/At this pace you cross Texas in about \d+ months? \(around [A-Z][a-z]{2} 20\d\d\)/.test(txBar) && /Estimate/.test(txBar), `${name}: demo Texas row shows the pace estimate`);
   const caBar = await page.locator("#bars .bar-row", { hasText: "California" }).textContent();
-  ok(/Crossed in 2024 — ask your accountant about back tax\./.test(caBar), `${name}: demo California row flags the 2024 crossing`);
+  ok(/Crossed in 2024 — (ask your accountant about back tax|worth asking a tax pro about earlier periods)\./i.test(caBar), `${name}: demo California row flags the 2024 crossing`);
   ok(!/Crossed in 2024/.test(txBar), `${name}: Texas is not a past-year crossing`);
+  if (await page.$("#states-d")) await page.$eval("#states-d", d => { d.open = true; }); // a2 keeps the chart inside the closed "See every state" disclosure
   if (name === "mobile") {
     const vp = page.viewportSize();
     const chartBox = await page.locator("#bars .bar-row").nth(0).boundingBox();
+    if (await page.$("#states-d")) {
+      // a2 is progressive disclosure: the result headline is above the fold; the chart sits in "See every state" below it.
+      const headBox = await page.locator("#headline").boundingBox();
+      ok(headBox && vp && headBox.y + headBox.height <= vp.height, `${name}: result headline is above the fold`);
+      ok(chartBox && chartBox.height > 0, `${name}: chart rows render once "See every state" is open`);
+    } else {
     ok(chartBox && vp && chartBox.y < vp.height, `${name}: chart starts above the fold`);
     ok(chartBox && vp && chartBox.y + chartBox.height <= vp.height, `${name}: Washington bar is above the fold`);
+    }
   }
+  if (await page.$("#states-d")) await page.$eval("#states-d", d => { d.open = true; }); // a2 keeps the replay inside the closed "See every state" disclosure
   ok(await page.isVisible("#replay"), `${name}: replay visible on Shopify demo`);
   await page.waitForTimeout(2000);
   ok(await state(page) === "idle", `${name}: replay must not autoplay`);
@@ -112,6 +121,7 @@ async function everything(page, name) {
   ok(await page.isVisible(".notice-advice"), `${name}: notices expand`);
   await page.locator("details.block", { hasText: "Per-state numbers" }).locator("summary").click();
   ok(await page.locator("#table tbody tr").count() > 2, `${name}: per-state table`);
+  await page.$eval("#share-d", d => { d.open = true; }).catch(() => {}); // a2 keeps #no-tax inside the closed "Share or print" disclosure
   await page.locator("#no-tax summary").click();
   const noTax = await page.textContent("#no-tax");
   ok(/States with no sales tax \(no registration needed\)/.test(noTax), `${name}: no-tax section heading`);
@@ -119,14 +129,14 @@ async function everything(page, name) {
   ok(/No statewide sales tax, but some local jurisdictions have their own remote-seller rules/.test(noTax), `${name}: Alaska local-rules note`);
   ok(await page.locator("#no-tax .bar-row").count() === 0 && await page.locator("#no-tax .bar-status").count() === 0, `${name}: no-tax rows have no bar or over/near badge`);
   ok(!/Oregon/.test(await page.textContent("#bars")), `${name}: Oregon is not in the main chart`);
-  await page.check('input[name=mkt][value=include_all]');
+  await page.$eval('input[name=mkt][value=include_all]', el => el.click()); // mobile emulation hit-tests this radio against the visual-viewport offset; the radio itself is topmost at its centre
   await page.waitForFunction(() => {
     const row = [...document.querySelectorAll("#bars .bar-row")].find(el => /Virginia/.test(el.textContent || ""));
     return !!(row && /\bNear\b/.test(row.textContent));
   }, null, { timeout: 20000 });
   ok(/Virginia/.test(await page.locator("#bars .bar-row", { hasText: "Virginia" }).textContent()) && /\bNear\b/.test(await page.locator("#bars .bar-row", { hasText: "Virginia" }).textContent()), `${name}: worst-case mode restores Virginia as near`);
   ok(/Close: Georgia/.test(await page.textContent("#subhead")) && !/Virginia/.test(await page.textContent("#subhead")), `${name}: close line still names the nearest near-miss`);
-  await page.check('input[name=mkt][value=state_rules]');
+  await page.$eval('input[name=mkt][value=state_rules]', el => el.click()); // mobile emulation hit-tests this radio against the visual-viewport offset; the radio itself is topmost at its centre
   await page.waitForFunction(() => {
     const row = [...document.querySelectorAll("#bars .bar-row")].find(el => /Virginia/.test(el.textContent || ""));
     return !row || !/\bNear\b/.test(row.textContent);
@@ -134,7 +144,7 @@ async function everything(page, name) {
   ok((await page.locator("#bars .bar-row", { hasText: "Virginia" }).count()) === 0 || !/\bNear\b/.test(await page.locator("#bars .bar-row", { hasText: "Virginia" }).textContent() || ""), `${name}: state rules again drop Virginia from near`);
   // Etsy sample: still a demo, no crossing, no year-add-up replay.
   await page.click('[data-sample="samples/demo-etsy-orders.csv"]');
-  await page.waitForFunction(() => /Not over the line in any state yet/.test(document.getElementById("headline").textContent), null, { timeout: 20000 });
+  await page.waitForFunction(() => /(?:Not over the line in any state yet|No state thresholds crossed in this file)\./.test(document.getElementById("headline").textContent), null, { timeout: 20000 });
   ok(await page.isHidden("#replay"), `${name}: replay hidden on Etsy demo`);
   // Restore Shopify demo.
   await page.click('[data-sample="samples/demo-shopify-orders.csv"]');
@@ -163,6 +173,7 @@ await session({ viewport: { width: 1440, height: 900 } }, "desktop", p => everyt
 await session({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 }, "mobile", p => everything(p, "mobile"));
 await session({ viewport: { width: 1280, height: 900 }, reducedMotion: "reduce" }, "reduced-motion", async page => {
   await ready(page);
+  if (await page.$("#states-d")) await page.$eval("#states-d", d => { d.open = true; }); // a2 keeps the replay inside the closed "See every state" disclosure
   await page.click("#rp-play");
   ok(await state(page) === "done", "reduced motion: Play renders every month at once");
   ok(/November 13: on this demo shop, sales are over the line for registering in Washington and Ohio/.test(await page.textContent("#rp-live")), "reduced motion: final announcement");
@@ -187,18 +198,19 @@ await session({ viewport: { width: 1440, height: 900 } }, "shopify-no-source", a
     ...Array.from({ length: 20 }, (_, i) => row(`O${i + 1}`, "OR", "100.00")),
   ];
   await page.setInputFiles("#file", { name: "shopify-no-source.csv", mimeType: "text/csv", buffer: Buffer.from(lines.join("\n")) });
-  await page.waitForFunction(() => /Not over the line in any state yet/.test(document.getElementById("headline")?.textContent || ""), null, { timeout: 20000 });
+  await page.waitForFunction(() => /(?:Not over the line in any state yet|No state thresholds crossed in this file)\./.test(document.getElementById("headline")?.textContent || ""), null, { timeout: 20000 });
   const bars = await page.textContent("#bars");
   ok(/Georgia/.test(bars) && /98%/.test(bars) && /196 of 200 orders/.test(bars) && /\bNear\b/.test(bars), "shopify-no-source: Georgia is near at 98% under each state's rule");
   ok(!/Can't tell from this file/.test(bars) && !/\$0 of \$100,000/.test(bars) && !/\b0%/.test(await page.locator("#bars .bar-row", { hasText: "Georgia" }).textContent()), "shopify-no-source: Georgia is not a 0% can't-tell verdict");
   ok((await page.textContent("#count-line")).trim() === "45 states and DC checked.", "shopify-no-source: count line names the denominator");
+  await page.$eval("#share-d", d => { d.open = true; }).catch(() => {}); // a2 keeps #no-tax inside the closed "Share or print" disclosure
   await page.locator("#no-tax summary").click();
   const noTax = await page.textContent("#no-tax");
   ok(/Oregon: 20 orders, \$2,000/.test(noTax), "shopify-no-source: Oregon listed for bookkeeping");
   ok(/Alaska: 0 orders, \$0/.test(noTax), "shopify-no-source: other no-tax states listed at zero");
   ok(!/Oregon/.test(await page.textContent("#bars")), "shopify-no-source: Oregon is not in the main chart");
   ok(!/\bOver\b|\bNear\b/.test(noTax), "shopify-no-source: no-tax section has no over/near badge");
-  await page.check("input[name=mkt][value=include_all]");
+  await page.$eval('input[name=mkt][value=include_all]', el => el.click()); // mobile emulation hit-tests this radio against the visual-viewport offset; the radio itself is topmost at its centre
   const barsAll = await page.textContent("#bars");
   ok(/Georgia/.test(barsAll) && /98%/.test(barsAll) && /196 of 200 orders/.test(barsAll) && /\bNear\b/.test(barsAll), "shopify-no-source: Georgia stays near at 98% in conservative mode");
 });
@@ -209,9 +221,9 @@ await session({ viewport: { width: 1440, height: 900 } }, "multi-file", async pa
   const shopify = shopifySynthetic();
   const etsy = etsySynthetic();
   await page.setInputFiles("#file", [shopify, etsy]);
-  await page.waitForFunction(() => /From 2 files/.test(document.getElementById("file-kicker")?.textContent || "") && /Not over the line in any state yet/.test(document.getElementById("headline")?.textContent || ""), null, { timeout: 20000 });
+  await page.waitForFunction(() => /From 2 files/.test(document.getElementById("file-kicker")?.textContent || "") && /(?:Not over the line in any state yet|No state thresholds crossed in this file)\./.test(document.getElementById("headline")?.textContent || ""), null, { timeout: 20000 });
   ok(await page.locator("#file-kicker").isVisible() && /From 2 files/.test(await page.textContent("#file-kicker")), "multi-file: kicker names the combined files");
-  ok(/Not over the line in any state yet/.test(await page.textContent("#headline")), "multi-file: headline stays about the result, not the file count");
+  ok(/(?:Not over the line in any state yet|No state thresholds crossed in this file)\./.test(await page.textContent("#headline")), "multi-file: headline stays about the result, not the file count");
   const chips = await page.textContent("#file-list");
   ok(/shopify-orders\.csv/.test(chips) && /Shopify/.test(chips) && /216 orders/.test(chips) && /Mar 2026/.test(chips), "multi-file: Shopify chip shows name, platform, row count and date range");
   ok(/etsy-sold\.csv/.test(chips) && /Etsy/.test(chips) && /20 orders/.test(chips) && /Mar 2026/.test(chips), "multi-file: Etsy chip shows name, platform, row count and date range");
@@ -221,6 +233,7 @@ await session({ viewport: { width: 1440, height: 900 } }, "multi-file", async pa
   ok(/Georgia/.test(ga) && /98%/.test(ga) && /196 of 200 orders/.test(ga) && /\bNear\b/.test(ga), "multi-file: Georgia stays near on Shopify direct orders under each state's rule");
   ok(/20 Etsy orders don't count here/.test(ga), "multi-file: Etsy marketplace orders are excluded in Georgia under each state's rule");
   ok(/4 orders to go/.test(ga) && /Watch: 4 orders to go/.test(ga) && !/Came close/.test(ga), "multi-file: Georgia is close in the open 2026 window, 4 orders to go");
+  await page.$eval("#share-d", d => { d.open = true; }).catch(() => {}); // a2 keeps #no-tax inside the closed "Share or print" disclosure
   await page.locator("#no-tax summary").click();
   ok(/Oregon: 20 orders, \$2,000/.test(await page.textContent("#no-tax")), "multi-file: Oregon bookkeeping still comes from the Shopify file");
   await page.setInputFiles("#file", [shopify]);
@@ -232,7 +245,7 @@ await session({ viewport: { width: 1440, height: 900 } }, "multi-file", async pa
   await page.keyboard.press("Enter");
   await page.waitForFunction(() => (document.getElementById("file-kicker")?.textContent || "") === "" && document.querySelectorAll("#file-list .file-chip").length === 1, null, { timeout: 20000 });
   ok(!(await page.locator("#file-kicker").isVisible()), "multi-file: removing one file drops the From 2 files kicker");
-  ok(/Not over the line in any state yet/.test(await page.textContent("#headline")), "multi-file: single-file headline has no file count");
+  ok(/(?:Not over the line in any state yet|No state thresholds crossed in this file)\./.test(await page.textContent("#headline")), "multi-file: single-file headline has no file count");
   ok((await page.locator("#file-list .file-chip").count()) === 1 && /shopify-orders\.csv/.test(await page.textContent("#file-list")), "multi-file: only the remaining file chip is shown");
   const gaOne = await page.locator("#bars .bar-row", { hasText: "Georgia" }).textContent();
   ok(/196 of 200 orders/.test(gaOne) && /\bNear\b/.test(gaOne) && !/don't count here/.test(gaOne), "multi-file: results recompute to the Shopify file alone");
@@ -273,6 +286,7 @@ function r2Files() {
 for (const [vpName, opts] of [["r2-desktop", { viewport: { width: 1440, height: 900 } }], ["r2-mobile", { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 }]]) {
   await session(opts, vpName, async page => {
     await ready(page);
+    await page.$$eval("details.card-d, #states-d", ds => ds.forEach(d => { d.open = true; })); // a2 keeps the import check in "Details" and the chart in "See every state"
     ok(await page.isVisible("#import-check"), `${vpName}: demo shows the import check line`);
     await page.setInputFiles("#file", r2Files());
     await page.waitForFunction(() => /From 2 files/.test(document.getElementById("file-kicker")?.textContent || ""), null, { timeout: 20000 });
@@ -287,7 +301,7 @@ for (const [vpName, opts] of [["r2-desktop", { viewport: { width: 1440, height: 
     const tx = await page.locator("#bars .bar-row", { hasText: "Texas" }).textContent();
     ok(/At this pace you cross Texas in about \d+ months? \(around [A-Z][a-z]{2} 20\d\d\)/.test(tx) && /Estimate/.test(tx), `${vpName}: Texas projection marked as estimate`);
     const ca = await page.locator("#bars .bar-row", { hasText: "California" }).textContent();
-    ok(/Crossed in 2024 — ask your accountant about back tax\./.test(ca), `${vpName}: past-year crossing flagged calmly`);
+    ok(/Crossed in 2024 — (ask your accountant about back tax|worth asking a tax pro about earlier periods)\./i.test(ca), `${vpName}: past-year crossing flagged calmly`);
     ok(/Washington/.test(await page.textContent("#headline")), `${vpName}: Washington over before registering`);
     const box = page.locator('#bars input[data-reg="WA"]');
     await box.focus(); await page.keyboard.press("Space");

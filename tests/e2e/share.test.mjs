@@ -49,8 +49,8 @@ for (const [name, opts] of [["desktop", { viewport: { width: 1280, height: 900 }
     ok(/Not tax or legal advice/.test(await page.textContent("#summary")), `${name}: verbatim disclaimer on the card`);
     ok(/Close: Georgia \(90% in 2025\)\. Next: Texas in about 5 months/.test((await page.textContent("#subhead")).trim()), `${name}: subhead names the 2025 window`);
     ok((await page.textContent("#summary-head")).trim() === "Over the line in 2 states: Washington and Ohio." && !(await page.$eval("#summary-head", el => el.hidden)), `${name}: share card leads with the headline`);
-    ok(/Choose your Shopify or Etsy export/.test(await page.textContent("#own-cta")), `${name}: visitor can still check their own file`);
-    ok((await page.textContent("#summary-past")).trim() === "Ohio also crossed in 2025. California crossed in 2024. Ask your accountant about back tax.", `${name}: past-year on the card is a smaller second line`);
+    ok(/(?:Choose|Check) your Shopify or Etsy export/.test(await page.textContent("#own-cta")), `${name}: visitor can still check their own file`);
+    { const sp = (await page.textContent("#summary-past")).trim(); ok(sp.startsWith("Ohio also crossed in 2025. California crossed in 2024.") && /(Ask your accountant about back tax|Worth asking a tax pro about earlier periods)\.$/.test(sp), `${name}: past-year on the card is a smaller second line`); }
     ok(/state codes, percentages and status only/.test(await page.textContent("#summary-privacy")), `${name}: privacy line`);
     ok((await page.textContent("#looks-off-note")).trim() === "Opens a public GitHub issue. Reports go to me. Nothing is sent automatically. Use made-up details only.", `${name}: honest looks-off copy`);
     const href = await page.getAttribute("#looks-off", "href") || "";
@@ -63,7 +63,7 @@ for (const [name, opts] of [["desktop", { viewport: { width: 1280, height: 900 }
     await axe(page, `${name} demo with card`);
     await page.screenshot({ path: `${OUT}/nexus-share-${name}.png`, fullPage: true });
 
-    await page.click("#share");
+    await page.$eval("#share-d", d => { d.open = true; }).catch(() => {}); await page.click("#share");
     await page.waitForFunction(() => /Link copied|address bar/.test(document.getElementById("share")?.textContent || ""), null, { timeout: 5000 });
     const hash = await page.evaluate(() => location.hash);
     ok(/^#s=/.test(hash), `${name}: copy writes a #s= hash`);
@@ -81,7 +81,8 @@ for (const [name, opts] of [["desktop", { viewport: { width: 1280, height: 900 }
     await q.waitForFunction(() => document.body.classList.contains("shared") && document.getElementById("headline")?.textContent.includes("Washington"), null, { timeout: 20000 });
     ok(/Over the line in 2 states: Washington and Ohio/.test(await q.textContent("#headline")), `${name}: shared headline`);
     ok(await q.isVisible("#shared-note") && /state codes, percentages and status only/.test(await q.textContent("#shared-note")), `${name}: shared note`);
-    ok(await q.isVisible("#own-cta") && /Choose your Shopify or Etsy export/.test(await q.textContent("#own-cta")), `${name}: shared view still lets you check your own file`);
+    ok(await q.isVisible("#own-cta") && /(?:Choose|Check) your Shopify or Etsy export/.test(await q.textContent("#own-cta")), `${name}: shared view still lets you check your own file`);
+    if (await q.$("#share-d")) await q.$eval("#share-d", d => { d.open = true; }); // a2 keeps the settings panel inside the closed "Share or print" disclosure
     ok(await q.isVisible(".panel"), `${name}: shared view keeps the try-your-own-file panel`);
     ok(await q.isHidden("#replay"), `${name}: shared view hides the demo replay`);
     ok(await q.isHidden("#import-check"), `${name}: shared view hides import details`);
@@ -95,7 +96,7 @@ for (const [name, opts] of [["desktop", { viewport: { width: 1280, height: 900 }
 
     if (name === "desktop") {
       await page.check("#include-dollars");
-      await page.click("#share");
+      await page.$eval("#share-d", d => { d.open = true; }).catch(() => {}); await page.click("#share");
       const rich = await page.evaluate(() => location.hash);
       ok(/^#s=/.test(rich), `${name}: opted-in hash still a #s= link`);
       const raw = await page.evaluate(() => {

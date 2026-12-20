@@ -4,51 +4,91 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sales-tax nexus checker — where are you close to the line?</title>
+<title>See which states you’re close to the sales-tax line (Ledger)</title>
 <meta name="description" content="Free, no-signup check of your Shopify or Etsy order export against each US state's published economic-nexus threshold. Runs entirely in your browser. Not tax or legal advice.">
 <link rel="icon" href="data:,">
+<link rel="preload" href="web/fonts/Inter-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="web/style.css">
+<link rel="stylesheet" href="web/redesign-base.css">
+<link rel="stylesheet" href="web/design-a.css">
+<link rel="stylesheet" href="web/design-a2.css">
 </head>
-<body>
+<body class="rd rd-a rd-a2" data-instant="1">
 <a class="skip" href="#headline">Skip to result</a>
-<header class="wrap">
+<header class="wrap hero-head">
   <div class="topbar">
-    <a class="brand" href="index.html">Sales-tax nexus checker</a>
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Sales-tax nexus checker</a>
     <nav aria-label="Site">
       <a href="index.html" aria-current="page">Checker</a>
       <a href="method.html">How it works</a>
+      <a href="#pm">PM notes</a>
     </nav>
   </div>
-  <p class="eyebrow" id="eyebrow">Demo shop · made-up Shopify orders · free, in your browser</p>
-  <h1 id="headline" class="headline" tabindex="-1">Over the line in 2 states: Washington and Ohio.</h1>
-  <p class="kicker" id="kicker"><span class="demo-flag" id="demo-flag">Demo data</span> <span class="file-kicker" id="file-kicker" hidden></span> <span class="trust-inline">Not tax or legal advice</span></p>
-  <p id="shared-note" class="shared-note" hidden>A shared summary. This link holds state codes, percentages and status only — no dollar amounts, invoice rows, names or emails.</p>
-  <p id="subhead" class="subhead">Close: Georgia (90% in 2025). Next: Texas in about 5 months (estimate).</p>
-  <p id="result-past" class="result-past">Ohio also crossed in 2025. California crossed in 2024. Ask your accountant about back tax.</p>
-  <p class="cta-own cta-glow" id="own-cta">
-    <button type="button" class="btn btn-primary" id="own-choose">Choose your Shopify or Etsy export</button>
-    <span class="cta-note">Stays on this device</span>
-  </p>
-  <ol class="trail" id="trail" hidden aria-live="polite" aria-label="Check progress">
-    <li data-step="read"><span class="trail-mark" aria-hidden="true"></span><span class="trail-label">Reading the file</span></li>
-    <li data-step="check"><span class="trail-mark" aria-hidden="true"></span><span class="trail-label">Checking state thresholds</span></li>
-    <li data-step="build"><span class="trail-mark" aria-hidden="true"></span><span class="trail-label">Building the summary</span></li>
-  </ol>
-  <p id="status" class="status" role="status" aria-live="polite"></p>
-  <div class="file-row" id="file-row" hidden>
-    <ul id="file-list" class="file-list" aria-label="Loaded files"></ul>
-    <button type="button" class="btn" id="add-file">Add a file</button>
-    <button type="button" class="btn btn-quiet" id="start-over">Start over</button>
+  <p class="byline">Built by Vladyslav Ilchenko, PM · <a href="https://github.com/aIdvalor/nexus-checker">GitHub</a> · <a href="https://www.linkedin.com/in/vladyslav-ilchenko/">LinkedIn</a></p>
+  <div class="hero">
+    <div class="hero-main">
+      <p class="proof"><span class="proof-dot" aria-hidden="true"></span>All 45 sales-tax states and DC checked. Every threshold cites the state’s own page.</p>
+      <h1 class="hero-title">See which states you’re close to the sales-tax line</h1>
+      <p class="hero-sub">Drop in your Shopify or Etsy export to see how close you are.</p>
+      <div class="drop hero-drop" id="drop">
+        <p class="drop-title"><span class="drop-ico" aria-hidden="true">↓</span>Drop CSV or choose file</p>
+        <p class="cta-own cta-glow" id="own-cta">
+          <button type="button" class="btn btn-primary" id="own-choose">Check your Shopify or Etsy export</button>
+        </p>
+        <input id="file" type="file" accept=".csv,text/csv" class="visually-hidden" multiple aria-label="Choose Shopify or Etsy CSV files">
+        <p class="privacy"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2h.5A1 1 0 0 1 13 8v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h.5Zm1.5 0h4V5a2 2 0 0 0-4 0v2Z" fill="currentColor"/></svg>Read in your browser. No account, nothing uploaded.</p>
+      </div>
+      <p class="samples"><span class="or">No file handy? Try the demo shop:</span> <button type="button" class="btn btn-link" data-sample="samples/demo-shopify-orders.csv">Shopify demo shop</button> <button type="button" class="btn btn-link" data-sample="samples/demo-etsy-orders.csv">Etsy demo shop</button></p>
+      <ol class="trail" id="trail" hidden aria-live="polite" aria-label="Check progress">
+        <li data-step="read"><span class="trail-mark" aria-hidden="true"></span><span class="trail-label">Reading the file</span></li>
+        <li data-step="check"><span class="trail-mark" aria-hidden="true"></span><span class="trail-label">Checking state thresholds</span></li>
+        <li data-step="build"><span class="trail-mark" aria-hidden="true"></span><span class="trail-label">Building the summary</span></li>
+      </ol>
+      <details class="more-d about-d"><summary>Which files?</summary><p class="cta-note">A Shopify orders or Etsy sold-orders CSV. Add more than one if you sell on several channels. Marketplace sales (like Etsy) count differently by state; we apply each state’s rule.</p></details>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+      <div class="file-row" id="file-row" hidden>
+        <ul id="file-list" class="file-list" aria-label="Loaded files"></ul>
+        <button type="button" class="btn" id="add-file">Add a file</button>
+        <button type="button" class="btn btn-quiet" id="start-over">Start over</button>
+      </div>
+    </div>
+    <div class="hero-col">
+    <section class="hero-card" aria-label="Result">
+      <div class="card-top"><p class="card-title" id="card-title">Example shop</p><span class="demo-flag" id="demo-flag">Demo data</span></div>
+      <p class="eyebrow" id="eyebrow">Demo shop · made-up Shopify orders · free, in your browser</p>
+      <p id="headline" role="heading" aria-level="2" class="headline" tabindex="-1">Over the line in 2 states: Washington and Ohio.</p>
+      <p class="kicker" id="kicker"><span class="file-kicker" id="file-kicker" hidden></span> <span class="trust-inline">Not tax or legal advice</span></p>
+      <p id="shared-note" class="shared-note" hidden>A shared summary. This link holds state codes, percentages and status only — no dollar amounts, invoice rows, names or emails.</p>
+      <details class="more-d card-d"><summary>Details</summary>
+      <p id="subhead" class="subhead">Close: Georgia (90% in 2025). Next: Texas in about 5 months (estimate).</p>
+      <p id="coverage" class="coverage" hidden></p>
+      <p id="result-past" class="result-past">Ohio also crossed in 2025. California crossed in 2024. Ask your accountant about back tax.</p>
+      <details class="import-check" id="import-check">
+        <summary id="import-sum">11,539 orders read · 380 refunded orders netted</summary>
+        <ul id="import-list" class="import-list"></ul>
+      </details>
+      <details class="calc">
+        <summary>How this was calculated</summary>
+        <p>Each state’s published threshold, window and test is applied by fixed code. The same file and as-of date always give the same result.</p>
+        <p>The sentences above are built from that result by the same code. The page never calls a model.</p>
+      </details>
+      </details>
+      <p class="card-proof">Read on this device. No upload. The page never calls a model.</p>
+      <div class="card-foot">
+        <a class="card-more" href="#bars">See every state <span aria-hidden="true">↓</span></a>
+        <a class="card-replay" id="card-replay" href="#replay"><span class="play" aria-hidden="true"></span>Replay the example</a>
+      </div>
+    </section>
+    </div>
   </div>
-  <details class="import-check" id="import-check">
-    <summary id="import-sum">11,539 orders read · 380 refunded orders netted</summary>
-    <ul id="import-list" class="import-list"></ul>
-  </details>
 </header>
-
 <main class="wrap">
   <section id="results" class="results" aria-labelledby="headline">
     <div class="results-primary">
+
+    </div>
+
+    <details class="states-d more-d" id="states-d"><summary>See every state</summary>
     <div class="quiet-line" id="quiet-line">
       <a href="#summary" class="share-jump" id="share-jump">Share or print</a>
       <details class="notice-line">
@@ -57,8 +97,6 @@
         <p class="notice notice-advice" role="note">This shows exposure against published economic-nexus thresholds only. It does not cover physical presence (inventory, staff, events), local or home-rule rules, or what you owe. Confirm with the state or a tax professional before you register or decide not to.</p>
         <p class="notice notice-privacy" role="note">The file is read by your browser and never uploaded. There is no server, no account and no tracking on this page. The public demo never calls a model or any outside service.</p>
       </details>
-    </div>
-
     <figure class="chart">
       <div class="chart-head">
         <p id="count-line" class="count-line">45 states and DC checked.</p>
@@ -71,7 +109,7 @@
 
     <section class="rp" id="replay" role="region" aria-labelledby="rp-t" data-dk-state="idle" tabindex="0">
       <div class="rp-head">
-        <h2 id="rp-t">Watch the demo shop's year add up</h2>
+        <h2 id="rp-t">Watch the demo shop cross two states</h2>
         <span class="hint">About 10 seconds · 1 January to 13 November 2026</span>
       </div>
       <div class="rp-ctl">
@@ -124,6 +162,12 @@
     </details>
     </div>
 
+    </details>
+    <details class="block registered-block" id="registered" hidden open>
+      <summary id="registered-sum">Registered</summary>
+      <ul id="registered-list" class="registered-list"></ul>
+    </details>
+    <details class="share-d more-d" id="share-d"><summary>Share or print this summary</summary>
     <div class="results-side">
     <section class="summary-card" id="summary" aria-labelledby="summary-h">
       <h2 id="summary-h">Share this summary</h2>
@@ -141,25 +185,14 @@
       <p class="summary-disc">Not tax or legal advice.</p>
     </section>
 
-    <details class="block registered-block" id="registered" hidden open>
-      <summary id="registered-sum">Registered</summary>
-      <ul id="registered-list" class="registered-list"></ul>
-    </details>
     <details class="block no-tax-block" id="no-tax">
       <summary>States with no sales tax (no registration needed)</summary>
       <ul id="no-tax-list" class="no-tax-list"></ul>
     </details>
 
   <section class="panel" aria-labelledby="input-h">
-    <h2 id="input-h">Now try your own file</h2>
-    <p class="hint">A Shopify orders export or an Etsy sold-orders export (CSV). Add more than one if you sell on several channels. Each file is read here in your browser and never uploaded.</p>
-    <div class="drop" id="drop">
-      <label for="file" class="btn">Choose your Shopify or Etsy export</label>
-      <input id="file" type="file" accept=".csv,text/csv" class="visually-hidden" multiple>
-      <span class="or">or another sample:</span>
-      <button type="button" class="btn" data-sample="samples/demo-shopify-orders.csv">Shopify demo shop</button>
-      <button type="button" class="btn" data-sample="samples/demo-etsy-orders.csv">Etsy demo shop</button>
-    </div>
+    <h2 id="input-h">Check settings</h2>
+    <p class="hint">Applies to the example and to your own files. Each file is read here in your browser and never uploaded. <a href="#drop">Add a file at the top</a>.</p>
     <div class="options">
       <label class="field">Check as of
         <input type="date" id="asof">
@@ -172,12 +205,24 @@
     </div>
   </section>
     </div>
-  </section>
+  </details>
+</section>
+<p class="wrap pm-line">For small online sellers on Shopify or Etsy. Cut: filing, tax owed, physical presence and local rules. <a href="#pm">PM notes</a></p>
 </main>
+<details class="wrap pm more-d" id="pm">
+  <summary class="pm-h" id="pm-h">PM notes</summary>
+  <ul class="pm-grid">
+    <li><span class="pm-k">Target user</span><span class="pm-v">Small online sellers on Shopify or Etsy who already have an order export.</span></li>
+    <li><span class="pm-k">What I cut</span><span class="pm-v">Filing, tax owed, physical presence and local rules. No store connection, no account.</span></li>
+    <li><span class="pm-k">Guardrail and eval</span><span class="pm-v">36 eval cases over 32 fixture CSVs. A missing channel column shows as unknown, not 0%.</span></li>
+    <li><span class="pm-k">Design target</span><span class="pm-v">From one file they already have, a seller sees under, near or over for every state on the first screen.</span></li>
+  </ul>
+  <p class="author">Built by Vladyslav Ilchenko, PM · <a href="https://github.com/aIdvalor/nexus-checker">GitHub</a> · <a href="https://www.linkedin.com/in/vladyslav-ilchenko/">LinkedIn</a></p>
 
+</details>
 <footer class="wrap foot">
   <div class="foot-row">
-    <p>Not tax or legal advice. Threshold data last checked <span id="foot-date"></span>. No order data leaves your browser.</p>
+    <p>Threshold data last checked <span id="foot-date"></span>. No order data leaves your browser.</p>
     <nav aria-label="Footer"><a href="method.html">How it works</a></nav>
   </div>
 </footer>
@@ -187,11 +232,15 @@
   <div class="tip" role="tooltip" id="tip-line">The black mark is each state's line: 100% of its published threshold.</div>
   <div class="tip" role="tooltip" id="tip-window">Each state measures over its own period. The window shown is the one that was met, or else the one closest to the line.</div>
   <div class="tip" role="tooltip" id="tip-ofline">How much of the binding test has been reached. 100% is the line.</div>
+  <div class="tip" role="tooltip" id="tip-rules">Fixed code applies each state’s published threshold, window and test. The same file and as-of date always give the same result.</div>
   <div class="tip" role="tooltip" id="tip-test">Most states use a dollar line only. Some use a dollar line or a transaction count. Connecticut and New York require both.</div>
 </div>
 <noscript><p class="wrap">This checker needs JavaScript, which runs only in your browser. The result above is from a made-up Shopify demo shop.</p></noscript>
+<!-- analytics slot: the PostHog snippet and privacy note from main (analytics-posthog) go here when merged -->
 <script src="web/demo-kit.js"></script>
 <script src="web/tips.js"></script>
+<script type="module" src="web/redesign-a.js"></script>
+<script type="module" src="web/redesign-a2.js"></script>
 <script type="module" src="web/app.js"></script>
 </body>
 </html>

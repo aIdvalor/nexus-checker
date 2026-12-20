@@ -1,0 +1,60 @@
+/* Direction A v2 (13 Dec 2026): softer, lower-saturation palette and progressive disclosure. Loaded after design-a.css, only by design-a2.html. */
+.rd-a2 { --ink:#23303d; --muted:#4a5560; --bg:#f1f0ec; --panel:#fbfaf7; --line:#dedcd5; --soft:#e7e5df;
+  --gray:#6f7884; --gray-soft:#e9e9e6; --accent:#4b4a80; --accent-ink:#4b4a80; --accent-soft:#e8e7ef; --accent-glow:rgba(75,74,128,.14);
+  --chip-bg:#e7e5df; --chip-ink:#3b3a5c; background:var(--bg); color:var(--ink); }
+.rd-a2 .brand-mark { background:var(--ink); }
+.rd-a2 .hero-card { background:var(--panel); border-top-color:var(--ink); box-shadow:none; }
+.rd-a2 .hero-drop { background:var(--panel); border-color:#84827c; }
+.rd-a2 .btn-primary, .rd-a2 .btn.btn-primary { background:var(--accent); box-shadow:none; }
+.rd-a2 .cta-glow::before { display:none; }
+.rd-a2 .demo-flag { background:var(--soft); color:var(--ink); border-color:#c9c7c0; }
+.rd-a2 .drop-ico { background:var(--soft); }
+.rd-a2 .hero-title { font-size:clamp(30px,3.6vw,44px); }
+.rd-a2 .hero-sub { font-size:18px; }
+.rd-a2 details.more-d > summary { min-height:44px; display:inline-flex; align-items:center; gap:8px; cursor:pointer; font-size:15px; font-weight:600; color:var(--muted); list-style:none; padding:0; }
+.rd-a2 details.more-d > summary::-webkit-details-marker { display:none; }
+.rd-a2 details.more-d > summary::before { content:"+"; display:inline-flex; width:20px; height:20px; align-items:center; justify-content:center; border-radius:6px; background:var(--soft); color:var(--ink); font-weight:700; }
+.rd-a2 details.more-d[open] > summary::before { content:"–"; }
+.rd-a2 details.more-d > summary:focus-visible { outline:2px solid var(--accent); outline-offset:3px; border-radius:6px; }
+.rd-a2 .about-d { margin-top:10px; }
+.rd-a2 .about-d .cta-note { margin-top:4px; }
+.rd-a2 .about-tool { display:block; margin-top:18px; }
+.rd-a2 .about-tool .proof { margin-top:6px; }
+.rd-a2 .card-d { margin:4px 0 0; }
+.rd-a2 .card-d > p { margin:8px 0; }
+.rd-a2 details.pm { margin-top:40px; border-top:1px solid var(--line); padding-top:6px; }
+.rd-a2 details.pm > summary.pm-h { font-size:15px; }
+.rd-a2 details.pm .byline { margin-top:14px; }
+.rd-a2 .eyebrow { display:none; }
+@media (max-width:700px) { .rd-a2 .hero-drop { background:transparent; } }
+.rd-a2 .states-d { margin:8px 0 20px; } .rd-a2 .states-d > summary { font-size:17px; color:var(--ink); }
+
+/* ===== Polish pass (13 Dec): byline, proof chip, visible demo link, PM line, tidier lower area, bar contrast ===== */
+.rd-a2 .byline { margin:0; padding:0 0 2px; font-size:14px; font-weight:500; color:var(--muted); }
+.rd-a2 .byline a { color:var(--accent); display:inline-flex; align-items:center; justify-content:center; min-width:44px; min-height:44px; }
+.rd-a2 .hero-main > .proof { margin:18px 0 12px; }
+.rd-a2 .samples { margin:12px 0 0; }
+.rd-a2 .pm-line { margin:8px auto 0; font-size:15px; color:var(--muted); }
+.rd-a2 .pm-line a { color:var(--accent); font-weight:600; display:inline-flex; align-items:center; min-height:44px; padding:0 4px; }
+.rd-a2 .results-primary:empty { display:none; }
+.rd-a2 main.wrap { margin-top:8px; }
+.rd-a2 .states-d, .rd-a2 .share-d { margin:4px 0 8px; }
+.rd-a2 details.pm { margin-top:16px; }
+/* bars: near/under fill dark enough against the track, over fill dark enough against near */
+.rd-a2 { --gray:#85857f; }
+.rd-a2 .bar-row.over .bar-fill, .rd-a2 .legend .lg-over i { background:#2f2e55; }
+@media (min-width:900px) { .rd-a2 #results > .states-d, .rd-a2 #results > .share-d { grid-column:1 / -1; } .rd-a2 #results > .share-d { margin-top:0; } }
+.rd-a2 #results { row-gap:0; }
+
+/* ===== Hairline dividers (13 Dec): decorative CSS borders only ===== */
+.rd-a2 { --rule:#dcdad3; }
+.rd-a2 .byline { border-bottom:1px solid var(--rule); padding-bottom:4px; }
+.rd-a2 .hero-main > .proof { margin-top:14px; }
+.rd-a2 main.wrap { border-top:1px solid var(--rule); padding-top:10px; margin-top:14px; }
+.rd-a2 .pm-line { border-top:1px solid var(--rule); padding-top:6px; margin-top:10px; }
+.rd-a2 details.pm { border-top:1px solid var(--rule); margin-top:6px; }
+.rd-a2 footer.foot { border-top:1px solid var(--rule); padding-top:12px; }
+@media (min-width:900px) { .rd-a2 .hero-col { border-left:1px solid var(--rule); padding-left:36px; } .rd-a2 .hero { column-gap:36px; } }
+
+/* The a2 share disclosure stacks the summary, no-tax list and settings in one column taller than the viewport; sticky would pin the settings below the fold. */
+.rd-a2 .results-side { position: static; }

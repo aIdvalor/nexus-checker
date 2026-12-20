@@ -1,0 +1,61 @@
+/* Direction B "Signal": bold dark, Ramp / Vercel first-run. Geist, near-black ground, one lime accent, 6px radius, drop zone as the hero. */
+@font-face { font-family:"Geist"; src:url(fonts/Geist-Variable.woff2) format("woff2"); font-weight:100 900; font-display:swap; }
+@font-face { font-family:"Geist Mono"; src:url(fonts/GeistMono-Variable.woff2) format("woff2"); font-weight:100 900; font-display:swap; }
+:root { color-scheme:dark; --font:"Geist", system-ui, sans-serif; --mono:"Geist Mono", ui-monospace, Menlo, monospace;
+  --ink:#ededed; --muted:#a3a3a3; --bg:#0a0a0a; --panel:#121212; --line:#262626;
+  --gray:#7a7a7a; --gray-soft:#262626; --accent:#c6f432; --accent-ink:#c6f432; --accent-soft:rgba(198,244,50,.12); --accent-glow:rgba(198,244,50,.25);
+  --chip-bg:rgba(198,244,50,.10); --chip-ink:#d9fb73; --card-r:14px; --card-r-sm:10px; --radius:10px; --shadow:none; }
+body.rd-b { background:var(--bg); color:var(--ink); }
+body.rd-b::before { display:block; height:600px; background:radial-gradient(38% 55% at 82% 0%, rgba(198,244,50,.08), transparent 70%); }
+.rd-b .proof, .rd-b .rv-k, .rd-b .hero-card .eyebrow, .rd-b .pm-k, .rd-b .bar-pct, .rd-b .bar-togo { font-family:var(--mono); }
+.rd-b .proof { font-size:13px; border:1px solid rgba(198,244,50,.28); }
+.rd-b .hero-title { font-weight:600; letter-spacing:-.045em; }
+.rd-b a { color:var(--accent-ink); }
+.rd-b a.btn, .rd-b .brand, .rd-b .card-more, .rd-b .bar-rule a { color:var(--ink); }
+.rd-b .topbar nav a { color:var(--muted); } .rd-b .topbar nav a[aria-current=page] { color:var(--ink); }
+.rd-b .btn { border-radius:6px; background:#171717; color:var(--ink); border:1px solid var(--line); box-shadow:none; }
+.rd-b .btn:hover { border-color:#404040; box-shadow:none; }
+.rd-b .btn-primary, .rd-b .btn-primary:hover { background:var(--accent); color:#0a0a0a; border-color:var(--accent); box-shadow:0 0 0 1px rgba(198,244,50,.5), 0 10px 30px rgba(198,244,50,.14); }
+.rd-b .btn-primary:hover { background:#d6ff5c; }
+.rd-b .btn-quiet { background:transparent; border-color:transparent; color:var(--muted); }
+.rd-b .btn-link { background:none; border:0; color:var(--ink); }
+.rd-b .cta-glow::before { background:radial-gradient(45% 60% at 30% 50%, rgba(198,244,50,.18), transparent 72%); }
+.rd-b .chart, .rd-b .rp, .rd-b .summary-card, .rd-b .panel, .rd-b .block, .rd-b .hero-card, .rd-b .notice, .rd-b .file-chip, .rd-b .no-tax-block { background:var(--panel); border:1px solid var(--line); box-shadow:none; color:var(--ink); }
+.rd-b .hero-card { background:linear-gradient(180deg, #151515, #101010); }
+.rd-b .bar-fill, .rd-b .legend .lg-near i { background:var(--gray); }
+.rd-b .bar-row.over .bar-fill, .rd-b .legend .lg-over i { background:var(--accent); }
+.rd-b .bar-status { background:var(--panel); }
+.rd-b .bar-line { background:var(--ink); }
+.rd-b .bar-line-label { background:var(--panel); color:var(--ink); }
+.rd-b .legend .lg-line i { background:var(--ink); }
+.rd-b a.register-link { border-color:var(--ink); color:var(--ink); }
+.rd-b a.register-link:hover { background:var(--accent-soft); }
+.rd-b .demo-flag { background:var(--ink); color:#0a0a0a; border-color:var(--ink); }
+.rd-b .tag-review { background:var(--panel); }
+.rd-b .status.error, .rd-b .file-chip.error, .rd-b .file-chip.error .file-meta, .rd-b .file-chip.error .file-remove { color:#ffb4ab; }
+.rd-b .status.error, .rd-b .file-chip.error { background:rgba(255,138,128,.12); box-shadow:none; border-color:#ff8a80; }
+.rd-b .file-remove:hover { background:var(--gray-soft); }
+.rd-b .tip { background:#ededed; color:#0a0a0a; }
+.rd-b tbody tr:nth-child(odd) td { background:#161616; }
+.rd-b .trail { background:rgba(23,23,23,.85); }
+.rd-b .field input[type=date] { background:var(--gray-soft); color:var(--ink); }
+.rd-b .skip:focus { background:var(--panel); color:var(--ink); }
+.rd-b :focus-visible { outline-color:var(--accent); }
+/* the real drop zone is the hero (Vercel first-run pattern) */
+.rd-b .hero-drop { display:block; margin:0 0 4px; padding:22px 24px; border:1.5px dashed #3a3a3a; border-radius:var(--card-r); background:rgba(255,255,255,.02); transition:border-color .15s ease, background .15s ease; }
+.rd-b .hero-drop.drag { border-color:var(--accent); background:var(--accent-soft); box-shadow:none; }
+.rd-b .drop-title { display:flex; align-items:center; gap:10px; margin:0 0 12px; font-weight:600; color:var(--muted); font-size:15px; }
+.rd-b .drop-ico { width:28px; height:28px; border-radius:6px; display:inline-flex; align-items:center; justify-content:center; background:var(--chip-bg); color:var(--accent-ink); font-weight:700; }
+.rd-b .samples { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:16px 0 0; padding-top:14px; border-top:1px solid var(--line); }
+.rd-b .samples .or { color:var(--muted); font-size:14px; }
+.rd-b .privacy { margin-bottom:14px; }
+.rd-b .pm { margin-top:40px; }
+.rd-b .pm-grid li { background:var(--panel); }
+@media (prefers-reduced-motion: reduce) { .rd-b .hero-drop { transition:none; } }
+@media print { body.rd-b, .rd-b * { background:#fff!important; color:#000!important; } }
+.rd-b .proof { font-family:var(--font); font-size:14px; letter-spacing:0; }
+.rd-b .pm-side { margin:16px 0 0; }
+.rd-b .pm-side .pm-grid { grid-template-columns:1fr 1fr; gap:10px; }
+.rd-b .pm-side .pm-grid li { padding:14px 16px; }
+.rd-b .pm-side .pm-v { font-size:14px; }
+@media (max-width: 520px) { .rd-b .pm-side .pm-grid { grid-template-columns:1fr; } }

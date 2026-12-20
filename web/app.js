@@ -8,7 +8,7 @@ import { buildSummary, encodeShare, decodeShare, shareUrl, issueUrl, PUBLIC_PAGE
 import { windowClosed, windowPhrase, prettyDate } from '../src/periods.js';
 import demoSnap from '../data/demo-shopify-view.json' with { type: 'json' };
 
-const reduceMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+const reduceMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches || document.body.dataset.instant === '1'; // data-instant: a page can ask for no timed progress steps
 const waitMs = ms => new Promise(r => setTimeout(r, ms));
 const TRAIL = ['read', 'check', 'build'];
 function setTrail(state) {
@@ -584,7 +584,9 @@ function chartCaption(over) {
 }
 
 function render({ focus = false, animate = false } = {}) {
-  if (!parsed?.orders?.length) {
+  // A file that was read but has zero orders gets its own (empty) result; only a demo or shared snapshot is repainted from lastOut.
+  const emptyOwnFile = !!parsed && !isDemo && !isShared && okFiles().length > 0;
+  if (!parsed?.orders?.length && !emptyOwnFile) {
     if (lastOut) paintResult(lastOut, { focus, animate });
     return;
   }
@@ -700,6 +702,9 @@ function paintResult(out, { focus = false, animate = false } = {}) {
 
   paintShare(out);
   if (focus) $('#headline').focus();
+  // Lets a page theme reword display text; the detail holds counts and date ranges only, and nothing leaves the page.
+  document.dispatchEvent(new CustomEvent('nx:painted', { detail: { isDemo, asOf: out.summary.asOf, ordersRead: out.summary.ordersRead,
+    files: okFiles().map(f => ({ format: f.format, orders: f.orders.length, range: fileDateRange(f.orders) })) } }));
 }
 
 function monthEnd(ym, cap) {
